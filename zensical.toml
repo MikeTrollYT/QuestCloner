@@ -1,4 +1,5 @@
 [project]
+site_url = "https://miketrollyt.github.io/QuestCloner/"
 site_name = "QuestCloner"
 site_description = "Offline Android and Quest app cloning for Windows"
 repo_url = "https://github.com/MikeTrollYT/QuestCloner"

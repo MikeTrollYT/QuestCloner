@@ -4,7 +4,7 @@
 
 Clone an Android or Meta Quest app under a new package ID from a Windows PC. QuestCloner reads the installed APK over USB, verifies the backup, rebuilds and signs the clone, and transfers expansion files. It works offline.
 
-**[Download QuestCloner for Windows x64](https://github.com/MikeTrollYT/QuestCloner/raw/refs/heads/main/QuestCloner.exe)** · [User guide](doc/index.md) · [Build from source](doc/build.md)
+**[Download QuestCloner for Windows x64](https://github.com/MikeTrollYT/QuestCloner/raw/refs/heads/main/QuestCloner.exe)** · [User guide](https://miketrollyt.github.io/QuestCloner/) · [Build from source](doc/build.md)
 
 ![QuestCloner library with sample apps and a marked clone](doc/assets/library.png)
 
