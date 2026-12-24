@@ -56,7 +56,7 @@ def recuperar(r, serial):
     data = json.loads(dpapi(ruta.read_bytes(), False))
     p = Plan(**data["plan"])
     d = Path(data["carpeta"])
-    if p.serial != serial or not (d / MARCA).is_file():
+    if p.serial != serial or not (d / MARCA).is_file() or not (d / "App.apk").is_file():
         return None
     validar(data["nuevo"],p.pkg)
     return Resultado(p, data["nuevo"], d, list(map(Path, data["firmados"])),
@@ -68,7 +68,7 @@ def construir(v, p, nuevo, d, fase, copiar_partidas=False, conservar=False,previ
     validar(nuevo, p.pkg)
     partidas=respaldar(v,p,d,fase,previstos) if copiar_partidas else []
     extraer(v, p, d, fase)
-    firmados = reconstruir(v.r, p, nuevo, d, fase)
+    firmados = reconstruir(v.r, p, nuevo, d, fase, conservar)
     if p.obb:
         fase(tr('Preparando archivos de expansión'), 77)
     obb = copiar_obb(v.r, p, nuevo, d)

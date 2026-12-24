@@ -38,11 +38,40 @@ def preparar(pkg, raiz=COPIAS):
         raise Error(tr('No se pudo crear {}. Comprueba los permisos y el espacio en AppData. {}').format(f'{d}', f'{e}')) from e
 
 
-def limpiar(d, pkg, raiz=COPIAS):
+def validate_backup(d, pkg, raiz):
     base = carpeta_base(pkg, raiz)
     if (not normal(raiz) or not normal(base) or not normal(d) or not (d == base or (d.parent == base and
             re.fullmatch(r"copia-\d{8}-\d{6}-\d{6}", d.name))) or (d / MARCA).read_text() != pkg):
         raise Error(tr('Carpeta no reconocida. Limpieza bloqueada.'))
+    return base
+
+
+def remove_originals(result, root):
+    d, plan = result.carpeta, result.plan
+    validate_backup(d, plan.pkg, root)
+    targets = originales(plan, d) + [d / "framework"]
+    if plan.obb:
+        targets.append(d / plan.pkg)
+    for i in range(len(plan.apks)):
+        folder = d if not i else d / "splits" / str(i)
+        targets.extend(folder / name for name in ("decoded", "out.apk", "aligned.apk"))
+    for path in targets:
+        if not path.is_relative_to(d) or ".." in path.parts or path in result.firmados:
+            raise Error(tr('Carpeta no reconocida. Limpieza bloqueada.'))
+        parent = path
+        while parent != d:
+            if os.path.lexists(parent) and not normal(parent):
+                raise Error(tr('Carpeta no reconocida. Limpieza bloqueada.'))
+            parent = parent.parent
+    for path in targets:
+        if path.is_dir():
+            shutil.rmtree(path)
+        else:
+            path.unlink(missing_ok=True)
+
+
+def limpiar(d, pkg, raiz=COPIAS):
+    base = validate_backup(d, pkg, raiz)
     if d == base and any(p.is_dir() for p in d.glob("copia-*")):
         raise Error(tr('Hay otras copias dentro de esta carpeta. Revísalas manualmente antes de limpiar.'))
     shutil.rmtree(d)

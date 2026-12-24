@@ -47,9 +47,19 @@ class Ajustes(QDialog):
         opciones.addWidget(label(tr('Simulación'),14,FG,True))
         self.modo=Interruptor()
         self.modo.setChecked(parent.sim.isChecked() if parent else False)
+        self.modo.setToolTip(tr('Al activar la simulación puedes probar el proceso sin cambiar el visor.'))
         opciones.addWidget(self.modo)
         base.addLayout(opciones)
-        base.addWidget(label(tr('Al activar la simulación puedes probar el proceso sin cambiar el visor.'),12,SUB,wrap=True))
+        storage=caja(gap=10)
+        caption=tr('Borrar originales del PC tras instalar')
+        storage.addWidget(label(caption,14,FG,True))
+        storage.addStretch()
+        self.cleanup=Interruptor()
+        self.cleanup.setAccessibleName(caption)
+        self.cleanup.setChecked(getattr(parent,'cleanup',False))
+        storage.addWidget(self.cleanup)
+        base.addLayout(storage)
+        base.addWidget(label(tr('Elimina APK y OBB originales y temporales. Se pierde Deshacer. Conserva el clon firmado, partidas y claves.'),12,SUB,wrap=True))
         base.addWidget(borde())
         base.addWidget(label(tr('Nombre del paquete'),16,FG,True))
         base.addWidget(label(tr('Elige qué añadir al ID original y en qué posición. Podrás editar el resultado en el plan de cada app.'),13,SUB,wrap=True))
@@ -126,6 +136,7 @@ class Ajustes(QDialog):
         self.revisar()
 
     def restablecer(self):
+        self.cleanup.setChecked(False)
         self.texto.setText("clone")
         self.pos.setCurrentIndex(0)
 

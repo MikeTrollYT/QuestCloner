@@ -15,7 +15,7 @@ from icons import leer_local,cargar_ficha
 from settings import Ajustes,componer
 from saves import carpeta_files
 from adb import Visor, dispositivos, validar
-from extraction import preparar, limpiar, carpeta_base
+from extraction import remove_originals, preparar, limpiar, carpeta_base
 from installation import uninstall_app, clones,construir, simular, instalar, deshacer, recuperar
 from processes import Error, Cancelado, Ejecutor
 
@@ -60,6 +60,7 @@ class Ventana(Panel):
             cfg=json.loads(self.prefs.read_text("utf-8"))
             if not isinstance(cfg,dict):cfg={}
         except (ValueError,OSError):cfg={}
+        self.cleanup=cfg.get("remove_originals") is True
         self.sim.setChecked(cfg.get("simulate") is True)
         self.fila_sim.setVisible(self.sim.isChecked())
         self.texto_id,self.posicion=cfg.get("texto_id","clone"),cfg.get("posicion",-1)
@@ -106,7 +107,7 @@ class Ventana(Panel):
 
     def guardar(self):
         try:
-            self.prefs.write_text(json.dumps({"language":self.idioma,"simulate":self.sim.isChecked(),"mosaico":self.grid.isChecked(),"orden":self.orden,
+            self.prefs.write_text(json.dumps({"remove_originals":self.cleanup,"language":self.idioma,"simulate":self.sim.isChecked(),"mosaico":self.grid.isChecked(),"orden":self.orden,
                                              "texto_id":self.texto_id,"posicion":self.posicion}),"utf-8")
         except OSError as exc:self.anotar(str(exc))
 
@@ -123,6 +124,7 @@ class Ventana(Panel):
             ajustes=dlg.texto.text(),dlg.pos.currentData()
             cambio=ajustes!=(self.texto_id,self.posicion)
             self.texto_id,self.posicion=ajustes
+            self.cleanup=dlg.cleanup.isChecked()
             self.sim.setChecked(dlg.modo.isChecked())
             cambio_idioma=self.idioma!=("en","es")[dlg.language.currentIndex()]
             self.idioma=("en","es")[dlg.language.currentIndex()]
@@ -613,14 +615,27 @@ class Ventana(Panel):
         accion=(tr('Se conservará {}.').format(res.plan.pkg) if res.conservar else
                 tr('Se eliminará {}. Puedes perder partidas y datos privados.').format(res.plan.pkg))
         mensaje=tr('¿Instalar o actualizar {} en {}?\n\n{}').format(res.nuevo,res.plan.serial,accion)
+        cleanup = self.cleanup
+        if cleanup:
+            mensaje += "\n" + tr('Se borrará la copia original del PC. No podrás deshacer.')
         if self.preguntar(tr('Confirmar instalación'),mensaje):
-            self.lanzar("instalar",lambda:instalar(self.vis,res,self.fase_worker),lambda _:self.final(res))
+            def install():
+                instalar(self.vis,res,self.fase_worker)
+                self.r.comprobar()
+                if cleanup:
+                    self.fase_worker(tr('Limpiando archivos locales…'),100)
+                    try:
+                        remove_originals(res,self.raiz)
+                    except (OSError,Error) as exc:
+                        return str(exc)
+                return None
+            self.lanzar("instalar",install,lambda warning:self.final(res,cleanup,warning))
         else:
             self.progreso(tr('Instalación omitida · se conserva el clon firmado'),100)
             self.mostrar_salida(tr('El visor sigue sin cambios.\nArchivos en {}').format(f'{res.carpeta}'))
 
-    def final(self,res):
-        self.copia=res
+    def final(self,res,cleanup=False,warning=None):
+        self.copia=None if cleanup else res
         if self.lector:
             self.lector.cancelar()
             self.lector=None
@@ -635,8 +650,10 @@ class Ventana(Panel):
         self.datos.hide()
         datos=tr('{} archivos externos verificados. Comprueba el progreso dentro del juego.\n').format(f'{len(res.partidas)}') if res.partidas else ""
         self.mostrar_salida(tr('Instalado · {}\n{}Salida en {}\nAbre el juego desde Fuentes desconocidas. Pulsa F5 para actualizar.').format(f'{res.nuevo}', f'{datos}', f'{res.carpeta}'))
-        QMessageBox.information(self,tr('Instalación completada'),
-            tr('Se ha instalado {}.\nÁbrelo desde Fuentes desconocidas.').format(res.nuevo))
+        message=tr('Se ha instalado {}.\nÁbrelo desde Fuentes desconocidas.').format(res.nuevo)
+        if warning:
+            message+="\n"+tr('Limpieza incompleta. Revisa la carpeta de salida.')+"\n"+warning
+        QMessageBox.information(self,tr('Instalación completada'),message)
 
     def confirm_uninstall(self):
         pkg, visor = self.actual, self.vis

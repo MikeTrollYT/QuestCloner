@@ -49,6 +49,8 @@ Backups and signing keys stay under `%APPDATA%\QuestCloner`. Keep them for updat
 
 [Explore the full guide](https://miketrollyt.github.io/QuestCloner/) · [Troubleshooting](https://miketrollyt.github.io/QuestCloner/#help)
 
+**Delete originals from PC after install** is off by default. Enabling it removes the original APKs, original OBBs and temporary build files after a verified installation. This disables Undo for that installation. The signed clone, its expansion files, saved game backups and keys remain.
+
 ## Repository
 
 The desktop source lives at the repository root. Start with [main.py](main.py) and [interface.py](interface.py). [tools/](tools/) contains bundled dependencies, [docs/](docs/) contains the standalone website and [build.ps1](build.ps1) packages the Windows executable.

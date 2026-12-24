@@ -47,7 +47,7 @@ def clave(r, nuevo):
     return ks, env
 
 
-def editar(r, dec, viejo, nuevo):
+def editar(r, dec, viejo, nuevo, conservar=False):
     manifest = dec / "AndroidManifest.xml"
     doc = minidom.parseString(manifest.read_bytes())
     root = doc.documentElement
@@ -62,7 +62,12 @@ def editar(r, dec, viejo, nuevo):
                 val = el.getAttribute(key)
                 if val.startswith(".") or (val and "." not in val and not val.startswith("@")):
                     el.setAttribute(key, viejo + ("" if val.startswith(".") else ".") + val)
-        for key in ("android:authorities","android:targetPackage","android:taskAffinity","android:permission",
+        if el.tagName == "provider" and el.parentNode.tagName == "application":
+            key = "android:authorities"
+            value = el.getAttribute(key)
+            if value and conservar:
+                el.setAttribute(key, value.replace(viejo, nuevo).replace("${applicationId}", nuevo))
+        for key in ("android:targetPackage","android:taskAffinity","android:permission",
                     "android:readPermission","android:writePermission","android:process"):
             if viejo in el.getAttribute(key):
                 el.setAttribute(key, el.getAttribute(key).replace(viejo, nuevo))
@@ -116,7 +121,7 @@ def identidad(r, apk):
     return version[1],split[1] if split else ""
 
 
-def reconstruir(r, plan, nuevo, d, fase):
+def reconstruir(r, plan, nuevo, d, fase, conservar=False):
     validar(nuevo, plan.pkg)
     ks, env = clave(r, nuevo)
     total = 0
@@ -133,7 +138,7 @@ def reconstruir(r, plan, nuevo, d, fase):
         fase(tr('Decodificando {}').format(f'{apk.name}'), pct(0))
         procesar_apk(r, [JAVA, "-jar", APKTOOL, "d", "-f", "-p", fw, "-o", dec, apk])
         fase(tr('Actualizando {}').format(f'{apk.name}'), pct(.3))
-        cambios = editar(r, dec, plan.pkg, nuevo)
+        cambios = editar(r, dec, plan.pkg, nuevo, conservar)
         total += cambios
         r.escribir(tr('{} · {} sustituciones en smali y strings.xml.').format(f'{apk.name}', f'{cambios}'))
         fase(tr('Reconstruyendo {}').format(f'{apk.name}'), pct(.5))

@@ -6,6 +6,11 @@ def tr(text):
 
 
 EN = {
+    "Borrar originales del PC tras instalar": "Delete originals from PC after install",
+    "Elimina APK y OBB originales y temporales. Se pierde Deshacer. Conserva el clon firmado, partidas y claves.": "Removes original APKs, OBBs and temporary files. Disables Undo. Keeps the signed clone, saves and keys.",
+    "Se borrará la copia original del PC. No podrás deshacer.": "The original PC backup will be deleted. Undo will be unavailable.",
+    "Limpiando archivos locales…": "Cleaning up local files…",
+    "Limpieza incompleta. Revisa la carpeta de salida.": "Cleanup incomplete. Check the output folder.",
     "Desinstalar del visor": "Uninstall from headset",
     "Desactiva la simulación para desinstalar.": "Turn off simulation to uninstall.",
     "Comprobando la aplicación seleccionada…": "Checking selected app…",
