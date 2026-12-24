@@ -1,10 +1,17 @@
 <div align="center">
 
-<img src="website/banner.png" width="100%" alt="QuestCloner · Windows x64 / Meta Quest">
+<img src="docs/assets/headset.png" alt="" width="128">
 
-**Install a second copy of a Quest app and keep the original on your headset.**
+# QuestCloner
 
-[**Download for Windows**](https://github.com/MikeTrollYT/QuestCloner/releases/latest/download/QuestCloner.exe) &nbsp; · &nbsp; [**Interactive guide**](https://miketrollyt.github.io/QuestCloner/) &nbsp; · &nbsp; [**Release notes**](https://github.com/MikeTrollYT/QuestCloner/releases)
+**Keep two copies of a Quest app on one headset.**
+
+A Windows desktop app for preparing, installing and recovering Android app clones over USB.
+
+[![Download latest release](https://img.shields.io/badge/Download-Windows_x64-0969da?style=for-the-badge&logo=github)](https://github.com/MikeTrollYT/QuestCloner/releases/latest/download/QuestCloner.exe)
+[![Documentation](https://img.shields.io/badge/Read_the_guide-16456e?style=for-the-badge&logo=readthedocs&logoColor=white)](https://miketrollyt.github.io/QuestCloner/)
+
+[Quick start](#your-first-clone) · [Clone ID](#choose-a-clone-id) · [Protect your progress](#protect-your-progress) · [Release history](https://github.com/MikeTrollYT/QuestCloner/releases)
 
 </div>
 
