@@ -150,7 +150,7 @@ EN = {
     "Conecta tu visor": "Connect your headset",
     "Conecta el visor por USB y activa la depuración. Acepta el permiso dentro del visor y pulsa Reintentar.": "Connect over USB and enable debugging. Accept the prompt in the headset and click Retry.",
     "Falta autorización": "Authorization needed",
-    "Acepta el diálogo RSA de depuración USB en el visor y pulsa Reintentar.": "Accept the RSA debugging prompt in your headset and click Retry.",
+    "Acepta el permiso RSA de depuración USB en el visor. La biblioteca se abrirá automáticamente. Si lo denegaste, reconecta el cable USB.": "Accept the USB debugging RSA prompt in your headset. The library will open automatically. If you denied access, reconnect the USB cable.",
     "Visor sin conexión": "Headset offline",
     "Estado {}. Reconecta el USB y pulsa Reintentar.": "Status {}. Reconnect USB and click Retry.",
     "●  Conectado": "●  Connected",

@@ -56,6 +56,49 @@ class Interfaz(unittest.TestCase):
             self.assertEqual("uno",ui.vis.serial)
             lanzar.assert_called_once()
 
+    def test_autorizacion_inicio(self):
+        ui=self.ui
+        with patch("questcloner.interfaz.dispositivos",return_value={"uno":"unauthorized"}):
+            ui.explorar()
+            self.assertFalse(ui.isEnabled())
+            self.esperar_consulta()
+        self.assertTrue(ui.autorizacion.isActive())
+        self.assertFalse(ui.ajustes.isEnabled())
+        self.assertFalse(ui.sel.isEnabled())
+        self.assertIsNone(ui.vis)
+        ui.estado_visor("offline")
+        self.assertFalse(ui.isEnabled())
+        ui.estado_visor(None)
+        self.assertTrue(ui.isEnabled())
+        self.assertFalse(ui.autorizacion.isActive())
+        self.assertIsNone(ui.vis)
+
+    def esperar_consulta(self):
+        for _ in range(100):
+            if not self.ui.activo:return
+            QTest.qWait(20)
+        self.fail("ADB query did not finish")
+
+    def test_autorizacion_seleccion(self):
+        ui=self.ui
+        ui.encontrados({"uno":"device","dos":"device"})
+        ui.sel.setCurrentIndex(1)
+        with patch("questcloner.interfaz.dispositivos",side_effect=[
+                {"uno":"device","dos":"unauthorized"},{"uno":"device","dos":"device"}]), \
+                patch.object(Visor,"shell",return_value=(0,"Quest","")), \
+                patch.object(Visor,"listar",return_value=[]) as listar:
+            ui.conectar()
+            self.esperar_consulta()
+            self.assertFalse(ui.isEnabled())
+            listar.assert_not_called()
+            ui.autorizacion.start(1)
+            QTest.qWait(50)
+            self.esperar_consulta()
+            self.assertTrue(ui.isEnabled())
+            self.assertFalse(ui.autorizacion.isActive())
+            self.assertEqual(ui.vis.serial,"dos")
+            listar.assert_called_once()
+
     def test_bloqueo(self):
         ui=self.ui
         ui.ver_plan(self.p)

@@ -7,7 +7,7 @@ QuestCloner runs on Windows x64. You need a USB data cable, a headset with USB d
 ## Connect
 
 1. [Download the executable](https://github.com/MikeTrollYT/QuestCloner/raw/refs/heads/main/QuestCloner.exe) and launch it. Windows may flag the unsigned file.
-2. Connect the headset. Accept the RSA prompt inside it and click **Retry**. If multiple devices are available, choose the correct serial number.
+2. Connect the headset. Accept the RSA prompt inside it. The library opens automatically after authorization. If multiple devices are available, choose the correct serial number.
 3. Open **Settings**, turn on **Simulation** and save. This makes the simulation control visible on the main screen.
 4. Pick an app, confirm the plan and click **Simulate cloning**. Open **Activity** to review the steps and **My backups** to inspect the local files.
 

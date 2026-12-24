@@ -91,11 +91,16 @@ def editar(r, dec, viejo, nuevo):
     return total
 
 
+def procesar_apk(r, args, **opciones):
+    # La duración depende del tamaño del APK y del disco. Cancelar sigue disponible.
+    return r.ejecutar(args, segundos=None, **opciones)
+
+
 def firmar(r, apk, destino, ks, env):
-    r.ejecutar([JAVA, "-jar", SIGNER, "sign", "--ks", ks, "--ks-key-alias", "clon",
+    procesar_apk(r, [JAVA, "-jar", SIGNER, "sign", "--ks", ks, "--ks-key-alias", "clon",
                 "--ks-pass", "env:QC_CLAVE", "--key-pass", "env:QC_CLAVE", "--v4-signing-enabled",
                 "false", "--out", destino, apk], variables=env)
-    salida = r.ejecutar([JAVA, "-jar", SIGNER, "verify", "--print-certs", destino])[1]
+    salida = procesar_apk(r, [JAVA, "-jar", SIGNER, "verify", "--print-certs", destino])[1]
     firma = re.search(r"certificate SHA-256 digest: ([0-9a-fA-F]+)", salida)
     if not firma:
         raise Error(tr('No se pudo verificar el certificado de ') + destino.name)
@@ -126,17 +131,17 @@ def reconstruir(r, plan, nuevo, d, fase):
         destino = base / (apk.name if i else "firmado.apk")
         pct = lambda parte: 38 + 38*(i+parte)/len(plan.apks)
         fase(tr('Decodificando {}').format(f'{apk.name}'), pct(0))
-        r.ejecutar([JAVA, "-jar", APKTOOL, "d", "-f", "-p", fw, "-o", dec, apk])
+        procesar_apk(r, [JAVA, "-jar", APKTOOL, "d", "-f", "-p", fw, "-o", dec, apk])
         fase(tr('Actualizando {}').format(f'{apk.name}'), pct(.3))
         cambios = editar(r, dec, plan.pkg, nuevo)
         total += cambios
         r.escribir(tr('{} · {} sustituciones en smali y strings.xml.').format(f'{apk.name}', f'{cambios}'))
         fase(tr('Reconstruyendo {}').format(f'{apk.name}'), pct(.5))
-        r.ejecutar([JAVA, "-jar", APKTOOL, "b", dec, "-p", fw, "-o", out, "--aapt", AAPT])
+        procesar_apk(r, [JAVA, "-jar", APKTOOL, "b", dec, "-p", fw, "-o", out, "--aapt", AAPT])
         fase(tr('Alineando y firmando {}').format(f'{apk.name}'), pct(.8))
-        r.ejecutar([ALIGN, "-p", "-f", "4", out, aligned])
+        procesar_apk(r, [ALIGN, "-p", "-f", "4", out, aligned])
         certificados.add(firmar(r, aligned, destino, ks, env))
-        r.ejecutar([ALIGN, "-c", "-p", "4", destino])
+        procesar_apk(r, [ALIGN, "-c", "-p", "4", destino])
         if r.ejecutar([AAPT, "dump", "packagename", destino])[1] != nuevo:
             raise Error(tr('El APK firmado contiene un ID diferente al solicitado.'))
         antes = identidad(r,apk)

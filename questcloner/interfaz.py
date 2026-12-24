@@ -50,7 +50,10 @@ class Ventana(Panel):
         self.timer.timeout.connect(self.eventos)
         self.timer.start(35)
         self.botones()
-        if iniciar:QTimer.singleShot(100,self.explorar)
+        self.autorizacion=QTimer(self)
+        self.autorizacion.setSingleShot(True)
+        self.autorizacion.timeout.connect(self.comprobar_visor)
+        if iniciar:self.explorar()
 
     def ajustar(self):
         try:
@@ -201,10 +204,19 @@ class Ventana(Panel):
             self.close()
             return
         if exc:
+            if op=="autorizacion" and self.estados.get(self.sel.currentData())=="unauthorized":
+                self.estado_visor("unauthorized")
+                return
+            if op in ("dispositivos","autorizacion"):
+                self.setEnabled(True)
+            if op=="inventario" and "unauthorized" in str(exc).lower():
+                self.reset()
+                self.estado_visor("unauthorized")
+                return
             self.confirmo.setChecked(False)
             if op in ("instalar","deshacer"):
                 self.copia=recuperar(self.r,self.vis.serial)
-            if op in ("dispositivos","inventario"):
+            if op in ("dispositivos","inventario","autorizacion"):
                 self.vacio(tr('Conexión interrumpida'),tr('Revisa la conexión USB y vuelve a intentarlo.'))
             if op=="plan":
                 self.casos.setText(tr('Análisis interrumpido'))
@@ -351,6 +363,8 @@ class Ventana(Panel):
 
     def explorar(self):
         if self.activo:return
+        self.autorizacion.stop()
+        self.setEnabled(False)
         self.reset()
         self.sel.clear()
         self.sel.setPlaceholderText(tr('Seleccionar visor'))
@@ -359,6 +373,8 @@ class Ventana(Panel):
         self.lanzar("dispositivos",lambda:dispositivos(self.r),self.encontrados)
 
     def encontrados(self,estados):
+        self.autorizacion.stop()
+        self.setEnabled(True)
         self.estados=estados
         self.estado.setText(tr('Sin conectar'))
         self.sel.clear()
@@ -369,23 +385,47 @@ class Ventana(Panel):
         self.progreso(tr('Esperando conexión'))
         if len(estados)==1:
             self.sel.setCurrentIndex(0)
-            self.conectar()
+            self.estado_visor(self.estados[self.sel.currentData()])
         elif estados:
             self.vacio(tr('Elige un dispositivo'),tr('Hay varios visores conectados. Elige un número de serie en el menú superior.'))
         else:
             self.vacio(tr('Conecta tu visor'),tr('Conecta el visor por USB y activa la depuración. Acepta el permiso dentro del visor y pulsa Reintentar.'))
 
     def conectar(self,*_):
+        if self.activo or not self.sel.currentData():return
+        self.autorizacion.stop()
         self.reset()
+        self.setEnabled(False)
+        self.vacio(tr('Buscando dispositivos'),tr('Comprobando la conexión por USB…'),False)
+        self.comprobar_visor()
+
+    def comprobar_visor(self):
+        # El permiso puede haber cambiado desde que se abrió el desplegable.
         serie=self.sel.currentData()
-        if not serie:return
-        estado=self.estados[serie]
-        if estado!="device":
-            if estado=="unauthorized":
-                self.vacio(tr('Falta autorización'),tr('Acepta el diálogo RSA de depuración USB en el visor y pulsa Reintentar.'))
-            else:self.vacio(tr('Visor sin conexión'),tr('Estado {}. Reconecta el USB y pulsa Reintentar.').format(f'{estado}'))
+        self.lanzar("autorizacion",lambda:dispositivos(self.r).get(serie),self.estado_visor)
+
+    def estado_visor(self,estado):
+        serie=self.sel.currentData()
+        if estado=="unauthorized" or (estado=="offline" and self.estados.get(serie)=="unauthorized"):
+            self.estados[serie]="unauthorized"
+            self.setEnabled(False)
+            self.estado.setText(tr('Falta autorización'))
+            self.progreso(tr('Falta autorización'))
+            self.vacio(tr('Falta autorización'),tr('Acepta el permiso RSA de depuración USB en el visor. La biblioteca se abrirá automáticamente. Si lo denegaste, reconecta el cable USB.'),False)
+            self.autorizacion.start(1500)
+            return
+        self.autorizacion.stop()
+        self.setEnabled(True)
+        if estado is None:
+            self.encontrados({})
             self.botones()
             return
+        self.estados[serie]=estado
+        if estado!="device":
+            self.vacio(tr('Visor sin conexión'),tr('Estado {}. Reconecta el USB y pulsa Reintentar.').format(f'{estado}'))
+            self.botones()
+            return
+        self.sel.setItemText(self.sel.currentIndex(),f"{serie}   ·   "+tr('Disponible'))
         self.vis=v=Visor(self.r,serie)
         self.sel.estado=True
         self.estado.setText(tr('●  Conectado'))
@@ -640,13 +680,19 @@ class Ventana(Panel):
         self.anotar(tr('Cancelación solicitada…'))
 
     def closeEvent(self,event):
-        if self.activo:
+        if self.activo in ("dispositivos","autorizacion"):
+            self.r.cancelar()
+            self.autorizacion.stop()
+            self.timer.stop()
+            event.accept()
+        elif self.activo:
             event.ignore()
             if not self.cerrando and self.preguntar(tr('Cerrar'),tr('Hay una operación en curso. ¿Cancelar y salir?')):
                 self.cerrando=True
                 self.cancelar()
         else:
             if self.lector:self.lector.cancelar()
+            self.autorizacion.stop()
             self.timer.stop()
             event.accept()
 
