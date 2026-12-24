@@ -34,7 +34,7 @@ small{display:block;font-size:13px}
 .preview{position:relative;isolation:isolate}
 .preview:before{content:"";position:absolute;inset:-72px -120px -62px 35%;background:radial-gradient(#71b5e788 1px,transparent 1.6px) 0 0/17px 17px;mask-image:radial-gradient(ellipse,#000 38%,transparent 75%);z-index:-1}
 [data-zoom]{cursor:zoom-in;display:block}
-[data-zoom] img{width:100%;display:block;border-radius:19px;box-shadow:0 22px 48px -16px #08346955;border:5px solid white}
+[data-zoom] img{width:100%;height:auto;display:block;border-radius:19px;box-shadow:0 22px 48px -16px #08346955;border:5px solid white}
 .flag{position:absolute;bottom:-33px;left:-32px;padding:13px 22px 13px 14px;gap:13px;border-radius:16px;background:white;box-shadow:0 10px 28px #153d6926;font-size:13px;color:var(--muted);pointer-events:none}
 .flag code{display:block;font-size:16px;color:var(--ink)}
 b{background:#e2f2ff;color:var(--blue);display:grid;place-items:center;border-radius:13px;width:46px;height:46px}
@@ -66,7 +66,7 @@ details p{margin:0 0 22px}
 dialog{background:transparent;padding:0;border:none;max-width:94vw}
 dialog img{max-width:93vw;max-height:88vh;display:block}
 dialog::backdrop{background:#091934db}
-button{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:white;font-size:22px;cursor:pointer}
+dialog button{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:white;font-size:22px;cursor:pointer}
 @media(max-width:980px){
 .links{display:none}
 .hero,.split{grid-template-columns:100%;gap:35px}
@@ -93,3 +93,12 @@ b{width:34px;height:34px}
 .fields{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+.languages{position:relative}
+.languages button{font-family:inherit;font-weight:600;cursor:pointer;background:white;border:0;border-radius:10px;padding:9px 10px}
+.languages button:hover,.lang[aria-expanded=true]{background:#edf6ff;color:var(--blue)}
+.lang svg:last-child{display:block;width:15px;transition:transform .15s}
+.lang[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#languages{position:absolute;top:calc(100% + 6px);right:0;min-width:132px;padding:5px;border:1px solid var(--line);border-radius:14px;background:white;box-shadow:0 10px 24px #1028481c}
+#languages button{width:100%;text-align:left;color:var(--ink);font-size:15px}
+@media(max-width:360px){.languages button{padding-inline:4px}.brand{gap:2px}}
