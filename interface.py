@@ -94,7 +94,6 @@ class Ventana(Panel):
         self.sim.toggled.connect(self.guardar_modo)
         self.partidas.toggled.connect(self.cambiar_partidas)
         self.conservar.toggled.connect(self.edicion)
-        self.confirmo.toggled.connect(self.botones)
         self.go.clicked.connect(self.iniciar)
         self.cancel.clicked.connect(self.cancelar)
         self.archivos.clicked.connect(lambda:self.abrir_carpeta(self.raiz))
@@ -213,7 +212,6 @@ class Ventana(Panel):
                 self.reset()
                 self.estado_visor("unauthorized")
                 return
-            self.confirmo.setChecked(False)
             if op in ("instalar","deshacer"):
                 self.copia=recuperar(self.r,self.vis.serial)
             if op in ("dispositivos","inventario","autorizacion"):
@@ -260,8 +258,7 @@ class Ventana(Panel):
         self.lista.setDisabled(not libre)
         if self.partidas.isChecked() and not self.ficheros_partida:
             valido=False
-        self.confirmo.setEnabled(libre and valido)
-        self.go.setEnabled(libre and valido and self.confirmo.isChecked())
+        self.go.setEnabled(libre and valido)
         self.destino.setEnabled(libre and bool(self.plan))
         self.partidas.setEnabled(libre and bool(self.plan and self.plan.datos))
         self.conservar.setEnabled(libre and bool(self.plan))
@@ -308,10 +305,9 @@ class Ventana(Panel):
         self.edicion()
 
     def edicion(self,*_):
-        self.confirmo.setChecked(False)
         sim=self.sim.isChecked()
         guardar=self.conservar.isChecked()
-        detalle=tr('Se instalará el clon junto al original.') if guardar else tr('Instalar elimina el original y puede borrar partidas. Se pedirá otra confirmación.')
+        detalle=tr('Se instalará el clon junto al original.') if guardar else tr('Instalar elimina el original y puede borrar partidas.')
         self.descripcion.setText(tr('Prepara y firma la copia sin modificar el visor.') if sim else detalle)
         self.descripcion.setStyleSheet("color:"+ (SUB if sim or guardar else "#f5bd80"))
         if self.plan:
@@ -342,7 +338,6 @@ class Ventana(Panel):
         self.partidas.setChecked(False)
         self.conservar.setChecked(False)
         self.destino.clear()
-        self.confirmo.setChecked(False)
         self.lista.clearSelection()
         self.lista.setCurrentIndex(self.lista.filtro.index(-1,0))
         self.plan_stack.setCurrentIndex(0)
@@ -571,7 +566,7 @@ class Ventana(Panel):
         self.destino.setCursorPosition(0)
         self.destino.setToolTip(str(carpeta_base(p.pkg,self.raiz)))
         self.salida.hide()
-        self.progreso(tr('Revisa el ID y confirma el plan para continuar.'))
+        self.progreso(tr('Revisa el ID antes de preparar el clon.'))
         self.edicion()
 
     def asignar(self,d,pkg):
@@ -584,9 +579,8 @@ class Ventana(Panel):
         p,v,nuevo,prueba=self.plan,self.vis,self.destino.text(),self.sim.isChecked()
         copiar,guardar=self.partidas.isChecked(),self.conservar.isChecked()
         previstos=self.ficheros_partida
-        if not p or not self.confirmo.isChecked() or self.activo:return
+        if not p or self.activo:return
         if copiar and not previstos:return
-        self.confirmo.setChecked(False)
         def trabajo():
             validar(nuevo,p.pkg)
             d=preparar(p.pkg,self.raiz)
@@ -610,10 +604,10 @@ class Ventana(Panel):
             self.progreso(tr('Simulación completada · visor sin cambios'),100)
             self.mostrar_salida(tr('Clon firmado en {}\n{}\nConsulta los comandos previstos en Actividad.').format(f'{res.carpeta}', f'{archivos}'))
             return
-        accion=(tr('Se conservará {} con sus datos.').format(f'{res.plan.pkg}') if res.conservar else
-                tr('Se desinstalará {}. Android puede borrar partidas y datos privados que Deshacer no recupera.').format(f'{res.plan.pkg}'))
-        if self.preguntar(tr('Confirmar instalación'),
-            tr('Visor {}\n\n{}\n\n{}\nDeshacer no recupera una versión anterior del clon.\n\nCopia local en {}\n¿Instalar o actualizar {}?').format(f'{res.plan.serial}', f'{accion}', f'{archivos}', f'{res.carpeta}', f'{res.nuevo}')):
+        accion=(tr('Se conservará {}.').format(res.plan.pkg) if res.conservar else
+                tr('Se eliminará {}. Puedes perder partidas y datos privados.').format(res.plan.pkg))
+        mensaje=tr('¿Instalar o actualizar {} en {}?\n\n{}').format(res.nuevo,res.plan.serial,accion)
+        if self.preguntar(tr('Confirmar instalación'),mensaje):
             self.lanzar("instalar",lambda:instalar(self.vis,res,self.fase_worker),lambda _:self.final(res))
         else:
             self.progreso(tr('Instalación omitida · se conserva el clon firmado'),100)
@@ -630,12 +624,13 @@ class Ventana(Panel):
         self.lista.datos.cargar(list(self.lista.datos.apps.values()))
         self.filtrar()
         self.plan=None
-        self.confirmo.setChecked(False)
         self.campo.hide()
         self.opciones_datos.hide()
         self.datos.hide()
         datos=tr('{} archivos externos verificados. Comprueba el progreso dentro del juego.\n').format(f'{len(res.partidas)}') if res.partidas else ""
         self.mostrar_salida(tr('Instalado · {}\n{}Salida en {}\nAbre el juego desde Fuentes desconocidas. Pulsa F5 para actualizar.').format(f'{res.nuevo}', f'{datos}', f'{res.carpeta}'))
+        QMessageBox.information(self,tr('Instalación completada'),
+            tr('Se ha instalado {}.\nÁbrelo desde Fuentes desconocidas.').format(res.nuevo))
 
     def restaurar(self):
         res=self.copia
