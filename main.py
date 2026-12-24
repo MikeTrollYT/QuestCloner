@@ -5,19 +5,19 @@ import tempfile
 import traceback
 from PyQt6.QtWidgets import QApplication,QMessageBox
 from PyQt6.QtCore import Qt
-from questcloner.estilo import tema
-from questcloner.galeria import Aplicacion
+from theme import tema
+from gallery import Aplicacion
 from pathlib import Path
-from questcloner.procesos import Ejecutor, ADB, TOOLS, comprobar_herramientas
-from questcloner.interfaz import Ventana
-from questcloner.ajustes import Ajustes,componer
-from questcloner.adb import Plan
-from questcloner.reconstruccion import reconstruir, copiar_obb, clave, hash_local
+from processes import Ejecutor, ADB, TOOLS, comprobar_herramientas
+from interface import Ventana
+from settings import Ajustes,componer
+from adb import Plan
+from rebuild import reconstruir, copiar_obb, clave, hash_local
 
 
-def autoprueba():
+def self_test():
     """Sin conexión a un dispositivo. No utiliza datos ni claves de usuario."""
-    informe = Path.cwd() / "QuestCloner-autoprueba.txt"
+    informe = Path.cwd() / "QuestCloner-self-test.txt"
     with informe.open("w",encoding="utf-8") as f:
         def nota(*args):
             print(*args,file=f,flush=True)
@@ -50,7 +50,7 @@ def autoprueba():
                 p = Plan("QA","org.demo","42",("/base.apk","/split.es.apk"),(("main.42.org.demo.obb",5),),False)
                 nuevo = componer(p.pkg,"personal",1)
                 for name in ("App.apk","split.es.apk"):
-                    shutil.copyfile(TOOLS/"prueba"/name,d/name)
+                    shutil.copyfile(TOOLS/"samples"/name,d/name)
                 (d/p.pkg).mkdir()
                 (d/p.pkg/p.obb[0][0]).write_bytes(b"datos")
                 for ronda in (1,2):
@@ -82,8 +82,8 @@ if __name__ == "__main__":
     app=QApplication(sys.argv)
     app.setApplicationName("QuestCloner")
     tema(app)
-    if "--autoprueba" in sys.argv:
-        sys.exit(autoprueba())
+    if "--self-test" in sys.argv:
+        sys.exit(self_test())
     try:
         ventana=Ventana()
         ventana.show()

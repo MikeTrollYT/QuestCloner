@@ -12,7 +12,8 @@ __pycache__/
 *.keystore
 .env
 .venv/
-QuestCloner-autoprueba.txt
+QuestCloner-self-test.txt
+/QuestCloner.exe
 /Copias/
 /Iconos/
 /keys/

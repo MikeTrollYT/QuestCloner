@@ -1,9 +1,9 @@
-from .idioma import tr
+from language import tr
 import re
 import shlex
 from dataclasses import dataclass
 from pathlib import PureWindowsPath
-from .procesos import ADB, Error, Cancelado, comprobar_herramientas
+from processes import ADB, Error, Cancelado, comprobar_herramientas
 
 ID = r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)+"
 EXCLUIDOS = ("com.oculus.", "com.meta.", "com.facebook.")

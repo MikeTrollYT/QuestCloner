@@ -1,4 +1,4 @@
-from .idioma import tr
+from language import tr
 import hashlib
 import os
 import re
@@ -6,8 +6,8 @@ import shutil
 import stat
 from datetime import datetime
 from pathlib import Path
-from .procesos import Error, HOME
-from .adb import nombre_seguro
+from processes import Error, HOME
+from adb import nombre_seguro
 
 MARCA = ".questcloner"
 COPIAS = HOME / "Copias"

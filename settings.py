@@ -1,11 +1,11 @@
-from .idioma import tr
+from language import tr
 """Regla de nombre persistente y vista previa del ID de destino."""
 import re
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QDialog,QLineEdit,QComboBox,QSizePolicy
-from .estilo import Interruptor,ACC,SUB,FG,MUTE,GUI,PTR,boton,marco,label,caja,simbolo,marca,borde
-from .adb import validar
-from .procesos import Error
+from theme import Interruptor,ACC,SUB,FG,MUTE,GUI,PTR,boton,marco,label,caja,simbolo,marca,borde
+from adb import validar
+from processes import Error
 
 
 def componer(pkg,texto,posicion):

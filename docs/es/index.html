@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuestCloner · Guía de uso</title>
+<meta name="description" content="Clona una app de Quest en Windows, conserva el original y comprueba tus partidas.">
+<link rel="icon" href="../assets/headset.png">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../guide.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="#home"><img src="../assets/headset.png" alt="">QuestCloner</a>
+<div class="links"><a href="#start">Primer clon</a><a href="#library">Biblioteca</a><a href="#saves">Partidas</a><a href="#help">Ayuda</a></div>
+<a class="lang" href="../index.html" hreflang="en"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>English</a>
+<a class="button small" href="https://github.com/MikeTrollYT/QuestCloner/releases/latest/download/QuestCloner.exe">Descargar</a>
+</nav></header>
+<main id="home">
+<div class="sky"><div class="wrap hero">
+<div><div class="tag"><i></i> Windows x64 &nbsp; / &nbsp; Meta Quest</div>
+<h1>Un visor.<br><em>Dos copias.</em></h1>
+<p>Clona una app por USB y conserva el original en tus Quest. Elige otro ID, comprueba tus partidas y decide cuándo instalar.</p>
+<div class="actions"><a class="button" href="https://github.com/MikeTrollYT/QuestCloner/releases/latest/download/QuestCloner.exe"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Descargar la app</a><a href="#start">Ver guía ↓</a></div>
+<small>Portátil · Sin instalación · Requiere acceso al repositorio</small></div>
+<div class="preview"><a href="../assets/library-es.png" data-zoom><img src="../assets/library-es.png" alt="Ampliar la biblioteca de QuestCloner"></a>
+<div class="flag"><b><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg></b><div>ID del clon<code>com.<strong>blue</strong>.studio.game</code></div></div></div>
+</div></div>
+<section id="start" class="wrap">
+<label class="eyebrow">01 &nbsp; / &nbsp; Inicio rápido</label>
+<h2>Tu primer clon</h2>
+<p>Elige una aplicación que tengas permiso para modificar. Ciérrala y deja espacio para ambas copias.</p>
+<ol>
+<li><h3>Conecta</h3>Abre QuestCloner.exe en Windows. Usa un cable USB de datos y activa la depuración USB. Elige tu visor y acepta el aviso dentro de las Quest para desbloquear la biblioteca.</li>
+<li><h3>Elige una app</h3>Selecciona una app, revisa el nuevo ID y marca <strong>Conservar el original</strong>. Si quieres continuar tu progreso, revisa antes las <a href="#saves">partidas</a>.</li>
+<li><h3>Prepara</h3>Confirma el plan y pulsa <strong>Preparar clon</strong>. La app guarda una copia, comprueba los archivos y firma el clon. Los juegos grandes pueden tardar varios minutos.</li>
+<li><h3>Instala y prueba</h3>Revisa el visor y ambos ID antes de confirmar. Si cancelas aquí, conservarás la copia local. Tras instalar, abre el clon desde <strong>Fuentes desconocidas</strong>.</li>
+</ol>
+</section>
+<div class="tint"><section class="wrap split" id="library">
+<div><span class="eyebrow">02 &nbsp; / &nbsp; Biblioteca</span><h2>Distingue tus copias</h2>
+<p>Alterna entre mosaico y lista. Usa <kbd>Ctrl F</kbd> para buscar por nombre o ID, ordena por nombre, paquete o tamaño y actualiza con <kbd>F5</kbd>.</p>
+<p>Dos cuadrados superpuestos identifican clones registrados en este PC para ese visor. La marca de verificación indica selección. Los clones antiguos pueden no llevar distintivo.</p>
+<p>La app gestiona APK únicos y divididos. Una carpeta de expansión vacía cuenta como solo APK. Si hay archivos OBB, revisa sus tamaños antes de continuar.</p></div>
+<div class="demo"><h3>Prueba un ID de clon</h3><p>Original · <code>com.studio.game</code></p>
+<div class="fields"><label>Texto personalizado<input value="blue" maxlength="184" spellcheck="false" id="word"></label>
+<label>Posición<select id="pos"><option value="0">Al inicio</option><option value="1" selected>Tras com</option><option value="2">Tras studio</option><option value="3">Al final</option></select></label></div>
+<output aria-live="polite">com.<strong>blue</strong>.studio.game</output>
+<small>Solo es una vista previa. Define el formato en Ajustes o edita el ID del clon una vez. El título de la app se mantiene.</small></div>
+</section></div>
+<section id="saves" class="wrap split">
+<div><span class="eyebrow">03 &nbsp; / &nbsp; Partidas y recuperación</span><h2>Conserva tu progreso</h2>
+<p><strong>Conserva el original hasta probar el clon.</strong> Desinstalar puede borrar partidas privadas. No se pueden copiar datos privados ni cuentas en la nube.</p>
+<h3>Copiar partidas externas</h3>
+<p>Esta opción conserva el original y copia los archivos externos accesibles, incluidos los ajustes. El recuento no garantiza que el juego reconozca la partida. Si la carpeta está vacía o bloqueada, omite la transferencia. Si hay conflictos, cierra las dos apps y usa otro ID.</p></div>
+<div class="note"><h3>Mis copias</h3><p>Copias, iconos, ajustes, registros y claves se guardan en tu PC en <code>%APPDATA%\QuestCloner</code>. Para actualizar, conserva las claves y usa el mismo ID y perfil de Windows.</p>
+<h3>Deshacer una instalación</h3><p>Reconecta el mismo visor. Deshacer elimina el último clon registrado y su progreso nuevo. Si quitaste el original, lo reinstala con los archivos externos respaldados. Borrar la copia impide recuperar la instalación.</p></div>
+</section>
+<div class="tint"><section class="wrap split" id="help">
+<div><span class="eyebrow">04 &nbsp; / &nbsp; Ayuda</span><h2>Ajustes y ayuda</h2>
+<a data-zoom href="../assets/settings-es.png"><img class="settings" src="../assets/settings-es.png" alt="Ampliar ajustes" loading="lazy"></a></div>
+<div class="faq">
+<details><summary>¿Cómo cambio el idioma?</summary><p>Abre Settings → Language, elige Español y pulsa Save settings. La biblioteca se abrirá en español.</p></details>
+<details><summary>¿Puedo probar sin instalar?</summary><p>Activa Simulación en Ajustes y guarda para mostrar el interruptor. Con la simulación activa, se preparan los archivos en el PC sin instalar ni enviar nada al visor.</p></details>
+<details><summary>¿Por qué no aparece mi visor o se bloquea la app?</summary><p>Revisa el cable y la depuración USB. Acepta el permiso dentro del visor. Si lo denegaste, reconecta el cable y pulsa F5 cuando esté disponible.</p></details>
+<details><summary>¿Por qué faltan iconos?</summary><p>Los iconos se guardan en caché. Actualízalos en Ajustes. Si un icono no se puede leer, verás las iniciales.</p></details>
+<details><summary>¿Qué hago si falla la instalación?</summary><p>Comprueba el espacio, el cable y los tamaños OBB en Actividad. Cancelar no revierte cambios ya realizados. Si se eliminó el original, guarda la copia y usa Deshacer. Oculta números de serie y rutas personales antes de compartir registros.</p></details>
+<details><summary>¿Por qué no arranca el clon?</summary><p>Algunas apps dependen del ID o la firma original. Conserva el original. Si hay un conflicto de firma, usa el mismo perfil de Windows y la clave anterior o elige otro ID.</p></details>
+<details><summary>¿Quién puede descargar la app?</summary><p>La guía es pública. Para descargar el ejecutable de Windows, inicia sesión en GitHub con una cuenta con acceso al repositorio. Windows puede avisar de que el archivo no está firmado.</p></details>
+</div></section></div></main>
+<footer class="wrap"><a class="brand" href="#home"><img src="../assets/headset.png" alt="">QuestCloner</a><a href="https://github.com/MikeTrollYT/QuestCloner">GitHub ↗</a><a href="#home">Volver arriba ↑</a></footer>
+<dialog><button aria-label="Cerrar">×</button><img alt=""></dialog>
+</body></html>

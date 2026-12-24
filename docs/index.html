@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuestCloner · User guide</title>
+<meta name="description" content="Clone a Quest app on Windows, keep your original and check your saves.">
+<link rel="icon" href="assets/headset.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="guide.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="brand" href="#home"><img src="assets/headset.png" alt="">QuestCloner</a>
+<div class="links"><a href="#start">First clone</a><a href="#library">Library</a><a href="#saves">Saves</a><a href="#help">Help</a></div>
+<a class="lang" href="es/index.html" hreflang="es"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>Español</a>
+<a class="button small" href="https://github.com/MikeTrollYT/QuestCloner/releases/latest/download/QuestCloner.exe">Download</a>
+</nav></header>
+<main id="home">
+<div class="sky"><div class="wrap hero">
+<div><div class="tag"><i></i> Windows x64 &nbsp; / &nbsp; Meta Quest</div>
+<h1>One headset.<br><em>Two copies.</em></h1>
+<p>Clone an app over USB and keep the original on your Quest. Choose a new ID, check your saves and install when you’re ready.</p>
+<div class="actions"><a class="button" href="https://github.com/MikeTrollYT/QuestCloner/releases/latest/download/QuestCloner.exe"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Get QuestCloner</a><a href="#start">View guide ↓</a></div>
+<small>Portable · No setup required · Repository access needed</small></div>
+<div class="preview"><a href="assets/library.png" data-zoom><img src="assets/library.png" alt="Enlarge the QuestCloner library"></a>
+<div class="flag"><b><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></svg></b><div>Clone ID<code>com.<strong>blue</strong>.studio.game</code></div></div></div>
+</div></div>
+<section id="start" class="wrap">
+<label class="eyebrow">01 &nbsp; / &nbsp; Quick start</label>
+<h2>Your first clone</h2>
+<p>Start with an app you have permission to modify. Close it and leave enough space for both copies.</p>
+<ol>
+<li><h3>Connect</h3>Open QuestCloner.exe on Windows. Use a USB data cable and enable USB debugging. Select your headset and accept the prompt inside it to unlock the library.</li>
+<li><h3>Choose an app</h3>Select an app, check the new ID and turn on <strong>Keep the original</strong>. If you want to bring your progress, review <a href="#saves">saves</a> first.</li>
+<li><h3>Prepare</h3>Confirm the plan and choose <strong>Prepare clone</strong>. The app backs up the files, checks them and signs the new copy. Large games can take several minutes.</li>
+<li><h3>Install &amp; check</h3>Check the device and both IDs before confirming. Cancel here to keep only the local copy. After installation, launch the clone from <strong>Unknown Sources</strong>.</li>
+</ol>
+</section>
+<div class="tint"><section class="wrap split" id="library">
+<div><span class="eyebrow">02 &nbsp; / &nbsp; Library</span><h2>Find the right copy</h2>
+<p>Switch between grid and list. Search by name or package ID with <kbd>Ctrl F</kbd>, sort by name, package or size and refresh with <kbd>F5</kbd>.</p>
+<p>Two overlapping squares mark clones recorded on this PC for this headset. A checkmark means selected. Older clones may have no badge.</p>
+<p>Single APKs and split packages are handled automatically. An empty expansion folder counts as APK only. If OBB files exist, check their sizes before continuing.</p></div>
+<div class="demo"><h3>Try a clone ID</h3><p>Original · <code>com.studio.game</code></p>
+<div class="fields"><label>Custom text<input value="blue" maxlength="184" spellcheck="false" id="word"></label>
+<label>Position<select id="pos"><option value="0">Beginning</option><option value="1" selected>After com</option><option value="2">After studio</option><option value="3">End</option></select></label></div>
+<output aria-live="polite">com.<strong>blue</strong>.studio.game</output>
+<small>Preview only. Set the default in Settings or edit Clone ID once. The ID doesn’t change the app title.</small></div>
+</section></div>
+<section id="saves" class="wrap split">
+<div><span class="eyebrow">03 &nbsp; / &nbsp; Saves &amp; recovery</span><h2>Keep your progress</h2>
+<p><strong>Keep the original until you test the clone.</strong> Removing an app can erase private saves. Private storage and cloud accounts cannot be copied.</p>
+<h3>Copy external saves</h3>
+<p>This option keeps the original and copies readable external files, including settings. A file count doesn’t guarantee a working save. If the folder is empty or blocked, skip the transfer. If files conflict, close both apps and use a fresh ID.</p></div>
+<div class="note"><h3>My backups</h3><p>Backups, icons, settings, logs and keys stay on your PC under <code>%APPDATA%\QuestCloner</code>. Keep the keys and use the same ID and Windows profile for updates.</p>
+<h3>Undo an installation</h3><p>Reconnect the same headset. Undo removes the last recorded clone and its new progress. It restores the original and backed-up external files if the original was removed. Deleting the backup disables recovery.</p></div>
+</section>
+<div class="tint"><section class="wrap split" id="help">
+<div><span class="eyebrow">04 &nbsp; / &nbsp; Help</span><h2>Settings &amp; help</h2>
+<a data-zoom href="assets/settings.png"><img class="settings" src="assets/settings.png" alt="Enlarge settings" loading="lazy"></a></div>
+<div class="faq">
+<details><summary>How do I change the language?</summary><p>Open Settings → Language, choose English or Spanish and save. The library reopens in that language.</p></details>
+<details><summary>Can I try it without installing?</summary><p>Enable Simulation in Settings and save to reveal the switch. With simulation on, the app prepares local files but does not install or upload anything to the headset.</p></details>
+<details><summary>Why is my headset missing or locked?</summary><p>Check the cable and USB debugging. Accept the request inside the headset. If denied, reconnect and press F5 when available.</p></details>
+<details><summary>Why are icons missing?</summary><p>Icons are cached locally. Refresh them in Settings. Initials appear if an icon cannot be read.</p></details>
+<details><summary>What if installation fails?</summary><p>Check free space, the USB connection and OBB sizes in Activity. Cancellation does not undo completed changes. If the original was removed, keep the backup and use Undo. Hide serial numbers and personal paths before sharing logs.</p></details>
+<details><summary>Why won’t my clone launch?</summary><p>Some apps depend on their original ID or signature. Keep the original. For a signing conflict, use the same Windows profile and key as before, or choose a new ID.</p></details>
+<details><summary>Who can download the app?</summary><p>The guide is public. Sign in to GitHub with an account that has repository access to download the unsigned Windows executable. Windows may display a warning.</p></details>
+</div></section></div></main>
+<footer class="wrap"><a class="brand" href="#home"><img src="assets/headset.png" alt="">QuestCloner</a><a href="https://github.com/MikeTrollYT/QuestCloner">GitHub ↗</a><a href="#home">Back to top ↑</a></footer>
+<dialog><button aria-label="Close">×</button><img alt=""></dialog>
+</body></html>

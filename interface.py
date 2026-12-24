@@ -1,4 +1,4 @@
-from .idioma import tr
+from language import tr
 import json
 import os
 import queue
@@ -8,21 +8,21 @@ from datetime import datetime
 from PyQt6.QtCore import QTimer,Qt
 from PyQt6.QtGui import QIcon,QShortcut,QKeySequence
 from PyQt6.QtWidgets import QMessageBox
-from .estilo import ACC,SUB,MUTE,GREEN,vector
-from .panel import Panel
-from .galeria import Aplicacion,miniatura,recortar,peso
-from .iconos import leer_local,cargar_ficha
-from .ajustes import Ajustes,componer
-from .partidas import carpeta_files
-from .adb import Visor, dispositivos, validar
-from .extraccion import preparar, limpiar, carpeta_base
-from .instalacion import clones,construir, simular, instalar, deshacer, recuperar
-from .procesos import Error, Cancelado, Ejecutor
+from theme import ACC,SUB,MUTE,GREEN,vector
+from panel import Panel
+from gallery import Aplicacion,miniatura,recortar,peso
+from icons import leer_local,cargar_ficha
+from settings import Ajustes,componer
+from saves import carpeta_files
+from adb import Visor, dispositivos, validar
+from extraction import preparar, limpiar, carpeta_base
+from installation import clones,construir, simular, instalar, deshacer, recuperar
+from processes import Error, Cancelado, Ejecutor
 
 
 class Ventana(Panel):
     def __init__(self,runner=None,iniciar=True):
-        from . import idioma
+        import language as idioma
         runner=runner or Ejecutor()
         try:
             self.idioma="es" if json.loads((runner.home/"preferencias.json").read_text("utf8")).get("language")=="es" else "en"

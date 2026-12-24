@@ -1,14 +1,14 @@
-from .idioma import tr
+from language import tr
 import json
 import re
 import subprocess as sp
 from dataclasses import dataclass, asdict, field
 from pathlib import Path
-from .adb import Plan, validar
-from .procesos import Error, ADB, JAVA, SIGNER
-from .extraccion import extraer, originales, hash_local, verificar, MARCA
-from .reconstruccion import reconstruir, copiar_obb, dpapi, procesar_apk
-from .partidas import archivos_locales, respaldar, comprobar_origen, pendientes, transferir, carpeta_files
+from adb import Plan, validar
+from processes import Error, ADB, JAVA, SIGNER
+from extraction import extraer, originales, hash_local, verificar, MARCA
+from rebuild import reconstruir, copiar_obb, dpapi, procesar_apk
+from saves import archivos_locales, respaldar, comprobar_origen, pendientes, transferir, carpeta_files
 
 
 @dataclass

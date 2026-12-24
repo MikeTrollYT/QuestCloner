@@ -1,4 +1,4 @@
-from .idioma import tr
+from language import tr
 """Lee los recursos de la ficha sin instalar servicios ni copiar el APK completo."""
 import hashlib
 import json
@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QImage, QColor, QPainter
-from .procesos import AAPT, Error, Cancelado
+from processes import AAPT, Error, Cancelado
 
 
 def nombre_corto(pkg):

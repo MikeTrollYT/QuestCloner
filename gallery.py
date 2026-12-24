@@ -1,5 +1,5 @@
-from .idioma import tr
-from . import idioma
+from language import tr
+import language as idioma
 import hashlib
 from dataclasses import dataclass
 from PyQt6.QtCore import (QAbstractListModel,QModelIndex,Qt,QSize,QRectF,QPointF,QTimer,
@@ -7,8 +7,8 @@ from PyQt6.QtCore import (QAbstractListModel,QModelIndex,Qt,QSize,QRectF,QPointF
 from PyQt6.QtGui import (QPainter,QBrush,QPen,QColor,QPixmap,QPainterPath,
                          QFontMetrics,QLinearGradient,QRadialGradient)
 from PyQt6.QtWidgets import QListView,QStyledItemDelegate,QStyle,QAbstractItemView
-from .estilo import ACC,SUB,MUTE,FG,CENTRO,GUI,PTR,fuente,vector
-from .iconos import nombre_corto
+from theme import ACC,SUB,MUTE,FG,CENTRO,GUI,PTR,fuente,vector
+from icons import nombre_corto
 
 ROL=Qt.ItemDataRole
 IZQ=GUI.AlignLeft|GUI.AlignVCenter

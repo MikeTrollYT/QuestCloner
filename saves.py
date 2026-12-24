@@ -1,8 +1,8 @@
-from .idioma import tr
+from language import tr
 """Copia voluntaria de almacenamiento externo, sin acceder a directorios privados."""
-from .adb import nombre_seguro
-from .extraccion import verificar, referencia, normal
-from .procesos import Error
+from adb import nombre_seguro
+from extraction import verificar, referencia, normal
+from processes import Error
 
 
 def carpeta_files(pkg):

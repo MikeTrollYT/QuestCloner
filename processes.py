@@ -1,4 +1,4 @@
-from .idioma import tr
+from language import tr
 import os
 import sys
 import subprocess as sp
@@ -6,7 +6,7 @@ import threading
 from datetime import datetime
 from pathlib import Path
 
-TOOLS = (Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1])) / "herramientas").resolve()
+TOOLS = (Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)) / "tools").resolve()
 HOME = Path(os.environ["APPDATA"]) / "QuestCloner"
 ADB = TOOLS / "platform-tools/adb.exe"
 JAVA = TOOLS / "java/bin/java.exe"

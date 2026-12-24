@@ -1,12 +1,12 @@
-from .idioma import tr
+from language import tr
 from PyQt6.QtCore import Qt, QSize, QTimer
 from PyQt6.QtGui import QIcon, QPainter, QKeySequence, QShortcut
 from PyQt6.QtWidgets import (QWidget,QLineEdit,QComboBox,QScrollArea,QStackedWidget,
                              QProgressBar,QPlainTextEdit,QCheckBox,QButtonGroup,QMenu,
                              QFrame,QSizePolicy)
-from .estilo import (FG,SUB,MUTE,GREEN,ACC,BG,GUI,CENTRO,PTR,caja,marco,label,
+from theme import (FG,SUB,MUTE,GREEN,ACC,BG,GUI,CENTRO,PTR,caja,marco,label,
                      marca,vector,simbolo,fuente,borde,boton,Interruptor,Ilustracion)
-from .galeria import Galeria,recortar
+from gallery import Galeria,recortar
 
 
 def centro(layout,w):

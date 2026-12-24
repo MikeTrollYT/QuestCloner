@@ -1,10 +1,10 @@
-from .idioma import tr
+from language import tr
 """Paleta, tipografía e iconos vectoriales de los controles de escritorio."""
 from PyQt6.QtCore import Qt, QSize, QRectF, QPropertyAnimation, QEasingCurve, pyqtProperty
 from PyQt6.QtGui import (QColor, QFont, QIcon, QPainter, QPixmap, QLinearGradient,
                          QRadialGradient, QPainterPath, QPen, QPalette)
 from PyQt6.QtSvg import QSvgRenderer
-from .procesos import TOOLS
+from processes import TOOLS
 from PyQt6.QtWidgets import (QApplication, QLabel, QPushButton, QHBoxLayout, QVBoxLayout,
                              QFrame, QAbstractButton, QWidget, QSizePolicy)
 
@@ -59,7 +59,7 @@ def vector(dibujo, color=SUB, size=20):
 
 
 def marca(size=36):
-    pix=QPixmap(str(TOOLS/"visor.png")).scaled(size*2,size*2,Qt.AspectRatioMode.KeepAspectRatio,
+    pix=QPixmap(str(TOOLS/"headset.png")).scaled(size*2,size*2,Qt.AspectRatioMode.KeepAspectRatio,
                                                Qt.TransformationMode.SmoothTransformation)
     pix.setDevicePixelRatio(2)
     return pix
@@ -68,7 +68,7 @@ def marca(size=36):
 def tema(app):
     app.setStyle("Fusion")
     app.setFont(fuente(14))
-    app.setWindowIcon(QIcon(str(TOOLS/"visor.png")))
+    app.setWindowIcon(QIcon(str(TOOLS/"headset.png")))
     pal=app.palette()
     for role, color in [(QPalette.ColorRole.Window,BG),(QPalette.ColorRole.Base,FIELD),
                         (QPalette.ColorRole.Text,FG),(QPalette.ColorRole.Button,FIELD),

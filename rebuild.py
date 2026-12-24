@@ -1,11 +1,11 @@
-from .idioma import tr
+from language import tr
 import ctypes as ct
 import re
 import secrets
 from xml.dom import minidom
-from .procesos import Error, JAVA, APKTOOL, AAPT, ALIGN, KEYTOOL, SIGNER
-from .extraccion import originales, hash_local
-from .adb import validar, nombre_seguro
+from processes import Error, JAVA, APKTOOL, AAPT, ALIGN, KEYTOOL, SIGNER
+from extraction import originales, hash_local
+from adb import validar, nombre_seguro
 
 
 class Blob(ct.Structure):
