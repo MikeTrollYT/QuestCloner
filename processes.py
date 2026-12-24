@@ -1,5 +1,8 @@
 from language import tr
 import os
+import hashlib
+import tempfile
+from functools import lru_cache
 import sys
 import subprocess as sp
 import threading
@@ -30,6 +33,48 @@ def comprobar_herramientas():
                  ADB.with_name("AdbWinApi.dll"), ADB.with_name("AdbWinUsbApi.dll")):
         if not path.is_file():
             raise Error(tr('Falta una herramienta incluida: {}. Vuelve a extraer la distribución.').format(f'{path.name}'))
+
+
+def cache_adb(source, root):
+    # The ADB server outlives the one-file launcher. Keep the executable
+    # and both DLLs together, versioned by content so updates never overwrite
+    # a running server. Check existing files before using them.
+    files = ("adb.exe", "AdbWinApi.dll", "AdbWinUsbApi.dll")
+    contents = {name: (source / name).read_bytes() for name in files}
+    digest = hashlib.sha256()
+    for data in contents.values():
+        digest.update(hashlib.sha256(data).digest())
+    folder = root / digest.hexdigest()[:24]
+    root.mkdir(parents=True, exist_ok=True)
+    if not folder.exists():
+        # Publish a complete set in one rename. Only one launcher wins.
+        with tempfile.TemporaryDirectory(dir=root) as tmp:
+            staging = Path(tmp) / "platform-tools"
+            staging.mkdir()
+            for name, data in contents.items():
+                (staging / name).write_bytes(data)
+            try:
+                staging.rename(folder)
+            except OSError:
+                if not folder.is_dir():
+                    raise
+    for name, data in contents.items():
+        dest = folder / name
+        if dest.is_file() and dest.read_bytes() == data:
+            continue
+        with tempfile.TemporaryDirectory(dir=root) as tmp:
+            replacement = Path(tmp) / name
+            replacement.write_bytes(data)
+            replacement.replace(dest)
+    return folder / "adb.exe"
+
+
+@lru_cache(maxsize=1)
+def runtime_adb():
+    if not getattr(sys, "frozen", False):
+        return ADB
+    root = Path(os.environ["LOCALAPPDATA"]) / "QuestCloner" / "platform-tools"
+    return cache_adb(ADB.parent, root)
 
 
 class Ejecutor:
@@ -66,6 +111,12 @@ class Ejecutor:
         args = list(map(str, args))
         if not Path(args[0]).is_absolute():
             raise Error(tr('Se requiere una herramienta incluida con ruta absoluta.'))
+        if args[0] == str(ADB):
+            self.comprobar()
+            try:
+                args[0] = str(runtime_adb())
+            except OSError as exc:
+                raise Error(tr('No se pudo ejecutar {}: {}').format("ADB", str(exc))) from exc
         cmd = sp.list2cmdline(args)
         env = os.environ.copy()
         for k in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS", "ADB_SERVER_SOCKET",
