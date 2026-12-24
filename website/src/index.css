@@ -1,0 +1,128 @@
+@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/martian-mono/standard.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Martian Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+  --color-paper: #efebe1;
+  --color-ink: #151416;
+  --color-soft: #57544e;
+  --color-blue: #2a3fff;
+  --color-pink: #ff5fa2;
+  --color-pink-deep: #d6236e;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    background-color: var(--color-paper);
+    /* Paper grain */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.08 0 0 0 0 0.08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color: var(--color-ink);
+  }
+
+  code,
+  kbd,
+  .font-mono {
+    font-stretch: 87.5%;
+  }
+
+  ::selection {
+    background: var(--color-pink);
+    color: var(--color-ink);
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(1320px, calc(100% - 40px));
+    margin-inline: auto;
+  }
+
+  .display {
+    font-family: var(--font-sans);
+    font-stretch: 62%;
+    font-weight: 850;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.005em;
+  }
+
+  .outline-num {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-ink);
+    line-height: 0.8;
+  }
+  .group:hover .outline-num {
+    -webkit-text-stroke-color: var(--color-blue);
+  }
+
+  /* The pink plate drifts out of register on load — the "copy" being made. */
+  .riso-plate {
+    transform: translate(0.045em, 0.035em);
+  }
+  .riso-in .riso-plate {
+    animation: misregister 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms both;
+  }
+
+  .field {
+    height: 2.75rem;
+    width: 100%;
+    border: 0;
+    border-bottom: 1.5px solid var(--color-ink);
+    background: transparent;
+    padding-inline: 0;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    outline: none;
+    border-radius: 0;
+    transition: border-color 150ms;
+  }
+  .field:focus-visible {
+    border-bottom-color: var(--color-blue);
+    box-shadow: 0 1.5px 0 var(--color-blue);
+  }
+  .field[aria-invalid='true'] {
+    border-bottom-color: var(--color-pink-deep);
+  }
+
+  .select {
+    appearance: none;
+    padding-right: 1.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23151416' stroke-width='1.6' stroke-linecap='square'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0 center;
+    background-size: 14px;
+  }
+}
+
+@keyframes misregister {
+  from {
+    transform: translate(0, 0);
+  }
+}
+
+@layer base {
+  button { cursor: pointer; }
+  .field { min-width: 0; }
+}

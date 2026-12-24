@@ -1,58 +1,83 @@
 <div align="center">
 
-<img src="docs/assets/headset.png" alt="" width="128">
+<img src="website/banner.png" width="100%" alt="QuestCloner · Windows x64 / Meta Quest">
 
-# QuestCloner
+**Install a second copy of a Quest app and keep the original on your headset.**
 
-**Keep two copies of a Quest app on one headset.**
-
-A Windows desktop app for preparing, installing and recovering Android app clones over USB.
-
-[![Download latest release](https://img.shields.io/badge/Download-Windows_x64-0969da?style=for-the-badge&logo=github)](https://github.com/MikeTrollYT/QuestCloner/releases/latest/download/QuestCloner.exe)
-[![Documentation](https://img.shields.io/badge/Read_the_guide-16456e?style=for-the-badge&logo=readthedocs&logoColor=white)](https://miketrollyt.github.io/QuestCloner/)
-
-[Quick start](#quick-start) · [Features](#features) · [Saves and recovery](#saves-and-recovery) · [Release history](https://github.com/MikeTrollYT/QuestCloner/releases)
+[**Download for Windows**](https://github.com/MikeTrollYT/QuestCloner/releases/latest/download/QuestCloner.exe) &nbsp; · &nbsp; [**Interactive guide**](https://miketrollyt.github.io/QuestCloner/) &nbsp; · &nbsp; [**Release notes**](https://github.com/MikeTrollYT/QuestCloner/releases)
 
 </div>
 
-![QuestCloner library showing app icons, a clone badge and a selected package](docs/assets/library.png)
+QuestCloner copies an installed app over USB, assigns a new package ID and signs the clone on your PC. It works offline and includes Java and the Android tools.
 
-## Quick start
+[![QuestCloner library with a selected app, clone badges and the installation options](docs/assets/library.png)](https://miketrollyt.github.io/QuestCloner/#library)
 
-You need a Windows x64 PC, a USB data cable, a headset with USB debugging enabled and enough space for the original and the clone. The portable download includes the Android tools and Java.
+## Your first clone
 
-1. [Download QuestCloner.exe](https://github.com/MikeTrollYT/QuestCloner/releases/latest/download/QuestCloner.exe) and open it. Windows may flag the unsigned executable.
-2. Connect your headset and accept the USB debugging prompt inside it. Select the correct device if several are connected.
-3. Pick an app, review its **Clone ID** and select **Keep the original**.
-4. Choose **Prepare clone**. Review the headset and both IDs before confirming installation.
-5. Launch the clone from **Unknown Sources** on Quest and check your progress.
+**Before you start** — Enable USB debugging, use a USB data cable and leave room for both copies. Only clone apps you have permission to modify.
 
-> [!IMPORTANT]
-> Use only apps you have permission to modify. Some apps require their original package ID or signature and may not run as clones.
+1. **Connect.** Open [QuestCloner.exe](https://github.com/MikeTrollYT/QuestCloner/releases/latest/download/QuestCloner.exe), plug in your headset and accept the USB debugging prompt inside it.
+2. **Choose an app.** Close it on the headset. Find it with <kbd>Ctrl</kbd> + <kbd>F</kbd>, check the **Clone ID** and select **Keep the original**.
+3. **Prepare the copy.** Click **Prepare clone**. QuestCloner verifies the files and handles split APKs and expansion files (OBBs) automatically.
+4. **Install and test.** Check the headset and both IDs before confirming. Open the clone from **Unknown Sources** and check your progress.
 
-## Features
+> [!TIP]
+> Want to try the workflow first? Enable **Simulation** in **Settings**. QuestCloner prepares the files locally and skips installation and uploads.
 
-| | What you can do |
+## Choose a clone ID
+
+Set a default in **Settings** or edit **Clone ID** for one app. The title stays the same.
+
+| Position | Package ID |
 | --- | --- |
-| **Library** | Search names and IDs, sort by size and switch between grid and list. Cached icons and a double-square badge help identify known clones. |
-| **Uninstall** | Select an app and use the red trash icon to remove it from the active headset profile. Local app data may be lost. PC backups stay intact. |
-| **Custom IDs** | Insert text anywhere in the package name or edit the ID for a single clone. |
-| **Installation** | Prepare single and split APKs, check downloaded files and transfer expansion files when present. |
-| **Simulation** | Rehearse preparation locally without installing or uploading files to the headset. |
-| **Language** | Switch between English and Spanish in Settings. |
+| Original | `com.studio.game` |
+| After `com` | `com.blue.studio.game` |
+| End | `com.studio.game.blue` |
 
-## Saves and recovery
+[Try the ID preview in your browser →](https://miketrollyt.github.io/QuestCloner/#library)
 
-**Keep the original until you verify the clone.** Uninstalling an app can erase private saves. **Copy external saves** transfers accessible files only. Private storage and cloud accounts stay outside its reach.
+## Protect your progress
 
-Backups and signing keys stay under `%APPDATA%\QuestCloner`. Keep them for updates and recovery. **Undo** applies to the last recorded installation on each device and removes the clone, including new progress.
+> [!WARNING]
+> Keep the original until you've tested the clone. Uninstalling an app can erase its private saves. Some games require their original ID or signature.
 
-[Explore the full guide](https://miketrollyt.github.io/QuestCloner/) · [Troubleshooting](https://miketrollyt.github.io/QuestCloner/#help)
+| Option | Effect |
+| --- | --- |
+| **Copy external saves** | Copies accessible files and settings. Private saves and cloud accounts cannot be transferred. |
+| **Undo** | Removes the last recorded clone on that headset, including its new progress. Restores the original from backup if needed. |
+| **Delete originals from PC after install** | Removes original APKs, OBBs and temporary files after verification. Keeps the signed clone, its OBBs, backed-up saves and keys. **Disables Undo.** |
+| **Red trash icon** | Uninstalls the selected app from the active headset profile after confirmation. PC backups stay intact. |
 
-**Delete originals from PC after install** is off by default. Enabling it removes the original APKs, original OBBs and temporary build files after a verified installation. This disables Undo for that installation. The signed clone, its expansion files, saved game backups and keys remain.
+## Common questions
 
-## Repository
+<details>
+<summary><strong>Why can't I download the executable?</strong></summary>
 
-The desktop source lives at the repository root. Start with [main.py](main.py) and [interface.py](interface.py). [tools/](tools/) contains bundled dependencies, [docs/](docs/) contains the standalone website and [build.ps1](build.ps1) packages the Windows executable.
+Sign in to GitHub with an account that has access to this private repository. Open the [latest release](https://github.com/MikeTrollYT/QuestCloner/releases/latest) and select **QuestCloner.exe** under **Assets**. Windows may flag the unsigned executable.
 
-Executable downloads are published through [GitHub Releases](https://github.com/MikeTrollYT/QuestCloner/releases).
+</details>
+
+<details>
+<summary><strong>Why is the library locked or empty?</strong></summary>
+
+Accept USB debugging inside the headset. If you denied access, reconnect the data cable and press <kbd>F5</kbd> when available. Choose the correct device if several are connected.
+
+</details>
+
+<details>
+<summary><strong>How do I recognize or update a clone?</strong></summary>
+
+Overlapping squares mark clones registered on this PC for the selected headset. To update one, reuse its ID and Windows profile. Keep the signing keys under <code>%APPDATA%\QuestCloner</code>.
+
+</details>
+
+<details>
+<summary><strong>Can I switch languages?</strong></summary>
+
+Choose English or Spanish in **Settings → Language** and save. The [web guide](https://miketrollyt.github.io/QuestCloner/) has its own language selector.
+
+</details>
+
+---
+
+[Desktop entry point](main.py) · [Bundled tools](tools/) · [Guide source](website/) · [Published site](https://miketrollyt.github.io/QuestCloner/)

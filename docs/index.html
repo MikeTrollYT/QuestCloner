@@ -1,80 +1,16 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title data-es="QuestCloner · Guía de uso">QuestCloner · User guide</title>
-<meta content="Clone a Quest app on Windows, keep your original and check your saves." data-es-content="Clona una app de Quest en Windows, conserva el original y comprueba tus partidas." name="description"/>
-<link href="assets/headset.png" rel="icon"/>
-<link href="style.css" rel="stylesheet"/>
-<script defer="" src="guide.js"></script>
-</head>
-<body>
-<header><nav class="wrap">
-<a class="brand" href="#home"><img alt="" src="assets/headset.png"/>QuestCloner</a>
-<div class="links"><a data-es="Primer clon" href="#start">First clone</a><a data-es="Biblioteca" href="#library">Library</a><a data-es="Partidas" href="#saves">Saves</a><a data-es="Ayuda" href="#help">Help</a></div>
-<div class="languages">
-<button aria-controls="languages" aria-expanded="false" aria-label="Language: English" class="lang" data-es-aria-label="Idioma: Español" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12h20"></path></svg>
-<span data-es="Español">English</span><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"></path></svg></button>
-<div hidden="" id="languages"><button lang="es" type="button">Español</button></div>
-</div>
-<a class="button small" data-es="Descargar" href="https://github.com/MikeTrollYT/QuestCloner/releases/latest/download/QuestCloner.exe">Download</a>
-</nav></header>
-<main id="home">
-<div class="sky"><div class="wrap hero">
-<div><div class="tag"><i></i> Windows x64   /   Meta Quest</div>
-<h1><span data-es="Un visor.">One headset.</span><br/><em data-es="Dos copias.">Two copies.</em></h1>
-<p data-es="Clona una app por USB y conserva el original en tus Quest. Elige otro ID, comprueba tus partidas y decide cuándo instalar.">Clone an app over USB and keep the original on your Quest. Choose a new ID, check your saves and install when you’re ready.</p>
-<div class="actions"><a class="button" href="https://github.com/MikeTrollYT/QuestCloner/releases/latest/download/QuestCloner.exe"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg><span data-es="Descargar la app">Get QuestCloner</span></a><a data-es="Ver guía ↓" href="#start">View guide ↓</a></div>
-<small data-es="Portátil · Sin instalación · Requiere acceso al repositorio">Portable · No setup required · Repository access needed</small></div>
-<div class="preview"><a data-es-href="assets/library-es.png" data-zoom href="assets/library.png"><img alt="Enlarge the QuestCloner library" data-es-alt="Ampliar la biblioteca de QuestCloner" data-es-src="assets/library-es.png" width="1220" height="815" src="assets/library.png"/></a>
-<div class="flag"><b><svg viewBox="0 0 24 24"><rect height="13" rx="3" width="13" x="8" y="8"></rect><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"></path></svg></b><div><span data-es="ID del clon">Clone ID</span><code>com.<strong>blue</strong>.studio.game</code></div></div></div>
-</div></div>
-<section class="wrap" id="start">
-<label class="eyebrow" data-es="01   /   Inicio rápido">01   /   Quick start</label>
-<h2 data-es="Tu primer clon">Your first clone</h2>
-<p data-es="Elige una aplicación que tengas permiso para modificar. Ciérrala y deja espacio para ambas copias.">Start with an app you have permission to modify. Close it and leave enough space for both copies.</p>
-<ol>
-<li><h3 data-es="Conecta">Connect</h3><span data-es="Abre QuestCloner.exe en Windows. Usa un cable USB de datos y activa la depuración USB. Elige tu visor y acepta el aviso dentro de las Quest para desbloquear la biblioteca.">Open QuestCloner.exe on Windows. Use a USB data cable and enable USB debugging. Select your headset and accept the prompt inside it to unlock the library.</span></li>
-<li><h3 data-es="Elige una app">Choose an app</h3><span data-es="Selecciona una app, revisa el nuevo ID y marca ">Select an app, check the new ID and turn on </span><strong data-es="Conservar el original">Keep the original</strong><span data-es=". Si quieres continuar tu progreso, revisa antes las ">. If you want to bring your progress, review </span><a data-es="partidas" href="#saves">saves</a><span data-es="."> first.</span></li>
-<li><h3 data-es="Prepara">Prepare</h3><span data-es="Pulsa ">Choose </span><strong data-es="Preparar clon">Prepare clone</strong><span data-es=". La app guarda una copia, comprueba los archivos y firma el clon. Los juegos grandes pueden tardar varios minutos.">. The app backs up the files, checks them and signs the new copy. Large games can take several minutes.</span></li>
-<li><h3 data-es="Instala y prueba">Install &amp; check</h3><span data-es="Revisa el visor y ambos ID antes de confirmar. Si cancelas aquí, conservarás la copia local. Tras instalar, abre el clon desde ">Check the device and both IDs before confirming. Cancel here to keep only the local copy. After installation, launch the clone from </span><strong data-es="Fuentes desconocidas">Unknown Sources</strong>.</li>
-</ol>
-</section>
-<div class="tint"><section class="wrap split" id="library">
-<div><span class="eyebrow" data-es="02   /   Biblioteca">02   /   Library</span><h2 data-es="Distingue tus copias">Find the right copy</h2>
-<p><span data-es="Alterna entre mosaico y lista. Usa ">Switch between grid and list. Search by name or package ID with </span><kbd>Ctrl F</kbd><span data-es=" para buscar por nombre o ID, ordena por nombre, paquete o tamaño y actualiza con ">, sort by name, package or size and refresh with </span><kbd>F5</kbd>.</p>
-<p data-es="Dos cuadrados superpuestos identifican clones registrados en este PC para ese visor. La marca de verificación indica selección. Los clones antiguos pueden no llevar distintivo.">Two overlapping squares mark clones recorded on this PC for this headset. A checkmark means selected. Older clones may have no badge.</p>
-<p data-es="La app gestiona APK únicos y divididos. Una carpeta de expansión vacía cuenta como solo APK. Si hay archivos OBB, revisa sus tamaños antes de continuar.">Single APKs and split packages are handled automatically. An empty expansion folder counts as APK only. If OBB files exist, check their sizes before continuing.</p>
-<p data-es="Para desinstalar, selecciona una app y pulsa la papelera roja junto a su nombre. Revisa el ID y el visor antes de confirmar. Se borrarán los datos locales de esa app en el perfil activo. Las copias del PC se mantienen. Desactiva Simulación para usar esta opción.">To uninstall, select an app and click the red trash icon beside its name. Check the ID and headset before confirming. This removes local app data from the active profile. Your PC backups stay intact. Turn off Simulation to use this option.</p></div>
-<div class="demo"><h3 data-es="Prueba un ID de clon">Try a clone ID</h3><p>Original · <code>com.studio.game</code></p>
-<div class="fields"><label><span data-es="Texto personalizado">Custom text</span><input id="word" maxlength="184" spellcheck="false" value="blue"/></label>
-<label><span data-es="Posición">Position</span><select id="pos"><option data-es="Al inicio" value="0">Beginning</option><option data-es="Tras com" selected="" value="1">After com</option><option data-es="Tras studio" value="2">After studio</option><option data-es="Al final" value="3">End</option></select></label></div>
-<output aria-live="polite">com.<strong>blue</strong>.studio.game</output>
-<small data-es="Solo es una vista previa. Define el formato en Ajustes o edita el ID del clon una vez. El título de la app se mantiene.">Preview only. Set the default in Settings or edit Clone ID once. The ID doesn’t change the app title.</small></div>
-</section></div>
-<section class="wrap split" id="saves">
-<div><span class="eyebrow" data-es="03   /   Partidas y recuperación">03   /   Saves &amp; recovery</span><h2 data-es="Conserva tu progreso">Keep your progress</h2>
-<p><strong data-es="Conserva el original hasta probar el clon.">Keep the original until you test the clone.</strong><span data-es=" Desinstalar puede borrar partidas privadas. No se pueden copiar datos privados ni cuentas en la nube."> Removing an app can erase private saves. Private storage and cloud accounts cannot be copied.</span></p>
-<h3 data-es="Copiar partidas externas">Copy external saves</h3>
-<p data-es="Esta opción conserva el original y copia los archivos externos accesibles, incluidos los ajustes. El recuento no garantiza que el juego reconozca la partida. Si la carpeta está vacía o bloqueada, omite la transferencia. Si hay conflictos, cierra las dos apps y usa otro ID.">This option keeps the original and copies readable external files, including settings. A file count doesn’t guarantee a working save. If the folder is empty or blocked, skip the transfer. If files conflict, close both apps and use a fresh ID.</p></div>
-<div class="note"><h3 data-es="Mis copias">My backups</h3>
-<p data-es="En Ajustes, activa «Borrar originales del PC tras instalar» para eliminar los APK y OBB originales y los temporales tras una instalación verificada. Se conservan el clon firmado, sus OBB, las partidas respaldadas y las claves. No podrás deshacer esa instalación.">Enable “Delete originals from PC after install” in Settings to remove original APKs, OBBs and temporary files after a verified install. The signed clone, its OBBs, backed-up saves and keys remain. Undo is unavailable for that installation.</p><p><span data-es="Copias, iconos, ajustes, registros y claves se guardan en tu PC en ">Backups, icons, settings, logs and keys stay on your PC under </span><code>%APPDATA%\QuestCloner</code><span data-es=". Para actualizar, conserva las claves y usa el mismo ID y perfil de Windows.">. Keep the keys and use the same ID and Windows profile for updates.</span></p>
-<h3 data-es="Deshacer una instalación">Undo an installation</h3><p data-es="Reconecta el mismo visor. Deshacer elimina el último clon registrado y su progreso nuevo. Si quitaste el original, lo reinstala con los archivos externos respaldados. Borrar la copia impide recuperar la instalación.">Reconnect the same headset. Undo removes the last recorded clone and its new progress. It restores the original and backed-up external files if the original was removed. Deleting the backup disables recovery.</p></div>
-</section>
-<div class="tint"><section class="wrap split" id="help">
-<div><span class="eyebrow" data-es="04   /   Ayuda">04   /   Help</span><h2 data-es="Ajustes y ayuda">Settings &amp; help</h2>
-<a data-es-href="assets/settings-es.png" data-zoom href="assets/settings.png"><img alt="Enlarge settings" class="settings" data-es-alt="Ampliar ajustes" data-es-src="assets/settings-es.png" loading="lazy" width="610" height="683" src="assets/settings.png"/></a></div>
-<div class="faq">
-<details><summary data-es="¿Cómo cambio el idioma?">How do I change the language?</summary><p data-es="Abre Settings → Language, elige Español y pulsa Save settings. La biblioteca se abrirá en español.">Open Settings → Language, choose English or Spanish and save. The library reopens in that language.</p></details>
-<details><summary data-es="¿Puedo probar sin instalar?">Can I try it without installing?</summary><p data-es="Activa Simulación en Ajustes y guarda para mostrar el interruptor. Con la simulación activa, se preparan los archivos en el PC sin instalar ni enviar nada al visor.">Enable Simulation in Settings and save to reveal the switch. With simulation on, the app prepares local files but does not install or upload anything to the headset.</p></details>
-<details><summary data-es="¿Por qué no aparece mi visor o se bloquea la app?">Why is my headset missing or locked?</summary><p data-es="Revisa el cable y la depuración USB. Acepta el permiso dentro del visor. Si lo denegaste, reconecta el cable y pulsa F5 cuando esté disponible.">Check the cable and USB debugging. Accept the request inside the headset. If denied, reconnect and press F5 when available.</p></details>
-<details><summary data-es="¿Por qué faltan iconos?">Why are icons missing?</summary><p data-es="Los iconos se guardan en caché. Actualízalos en Ajustes. Si un icono no se puede leer, verás las iniciales.">Icons are cached locally. Refresh them in Settings. Initials appear if an icon cannot be read.</p></details>
-<details><summary data-es="¿Qué hago si falla la instalación?">What if installation fails?</summary><p data-es="Comprueba el espacio, el cable y los tamaños OBB en Actividad. Cancelar no revierte cambios ya realizados. Si se eliminó el original, guarda la copia y usa Deshacer. Oculta números de serie y rutas personales antes de compartir registros.">Check free space, the USB connection and OBB sizes in Activity. Cancellation does not undo completed changes. If the original was removed, keep the backup and use Undo. Hide serial numbers and personal paths before sharing logs.</p></details>
-<details><summary data-es="¿Por qué no arranca el clon?">Why won’t my clone launch?</summary><p data-es="Algunas apps dependen del ID o la firma original. Conserva el original. Si hay un conflicto de firma, usa el mismo perfil de Windows y la clave anterior o elige otro ID.">Some apps depend on their original ID or signature. Keep the original. For a signing conflict, use the same Windows profile and key as before, or choose a new ID.</p></details>
-<details><summary data-es="¿Quién puede descargar la app?">Who can download the app?</summary><p data-es="La guía es pública. Para descargar el ejecutable de Windows, inicia sesión en GitHub con una cuenta con acceso al repositorio. Windows puede avisar de que el archivo no está firmado.">The guide is public. Sign in to GitHub with an account that has repository access to download the unsigned Windows executable. Windows may display a warning.</p></details>
-</div></section></div></main>
-<footer class="wrap"><a class="brand" href="#home"><img alt="" src="assets/headset.png"/>QuestCloner</a><a href="https://github.com/MikeTrollYT/QuestCloner">GitHub ↗</a><a data-es="Volver arriba ↑" href="#home">Back to top ↑</a></footer>
-<dialog><button aria-label="Close" data-es-aria-label="Cerrar">×</button><img alt=""/></dialog>
-</body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learn how to clone Meta Quest apps on Windows, keep your original and check your saves." />
+    <meta name="theme-color" content="#efebe1" />
+    <link rel="icon" href="./favicon.png" />
+    <title>QuestCloner · User guide</title>
+    <script type="module" crossorigin src="./assets/index-8tL2yrAr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DyBSs5jt.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
