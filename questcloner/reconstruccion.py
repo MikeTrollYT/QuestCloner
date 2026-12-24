@@ -155,7 +155,7 @@ def reconstruir(r, plan, nuevo, d, fase):
 
 
 def copiar_obb(r, plan, nuevo, d):
-    if plan.obb is None:
+    if not plan.obb:
         return []
     dest = d / nombre_seguro(nuevo)
     dest.mkdir()

@@ -46,6 +46,21 @@ class Extraccion(unittest.TestCase):
         with self.assertRaises(Error):
             preparar("org.demo", self.root)
 
+    def test_omitir_obb_vacio(self):
+        from questcloner.reconstruccion import copiar_obb
+        for obb in (None, ()):
+            with self.subTest(obb=obb):
+                p = Plan("QA","org.demo","1",("/base.apk",),obb,False)
+                self.v.serial = p.serial
+                self.v.detectar.return_value = p
+                self.v.adb.reset_mock()
+                self.v.adb.side_effect = lambda _, remoto, local, **kw: local.write_bytes(b"ok")
+                extraer(self.v,p,self.root,Mock())
+                self.assertEqual(self.v.adb.call_count,1)
+                self.assertEqual(copiar_obb(self.v.r,p,"org.demo.clone",self.root),[])
+                self.assertFalse((self.root/p.pkg).exists())
+                self.assertFalse((self.root/"org.demo.clone").exists())
+
     def test_split_obb(self):
         p = Plan("QA","org.demo","1",("/base.apk","/split.en.apk"),(("main.1.org.demo.obb",2),),False)
         self.v.serial = p.serial

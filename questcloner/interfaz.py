@@ -558,7 +558,7 @@ class Ventana(Panel):
         self.apk.setText(tr('{} APK   ·   Código de versión {}').format(f'{len(p.apks)}', f'{p.codigo}'))
         n=len(p.obb or ())
         tipo=tr('archivo') if n==1 else tr('archivos')
-        self.obb.setText(f"{n} {tipo} OBB   ·   {peso(sum(t for _,t in p.obb))}" if p.obb is not None else tr('Sin archivos OBB'))
+        self.obb.setText(f"{n} {tipo} OBB   ·   {peso(sum(t for _,t in p.obb))}" if p.obb else tr('Sin archivos OBB'))
         self.ficheros.setVisible(bool(p.obb))
         self.ficheros.setPlainText("\n".join(f"{n}\n{t:,} bytes".replace(","," ") for n,t in p.obb or ()))
         self.opciones_datos.show()

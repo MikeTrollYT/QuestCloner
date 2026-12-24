@@ -34,7 +34,7 @@ class Plan:
 
     @property
     def casos(self):
-        return "  ·  ".join(filter(None, ("CON_OBB" if self.obb is not None else "SOLO_APK",
+        return "  ·  ".join(filter(None, ("CON_OBB" if self.obb else "SOLO_APK",
                                          "DIVIDIDO" if len(self.apks) > 1 else "",
                                          "DATOS_EXTERNOS" if self.datos else "")))
 
@@ -142,5 +142,11 @@ class Visor:
             if len(set(nombres + ["app.apk", "out.apk", "aligned.apk", "firmado.apk", "base.apk"])) != len(nombres) + 5:
                 raise Error(tr('Nombres de splits en conflicto.'))
         obb = self.directorio("/sdcard/Android/obb/" + pkg)
+        # Android puede crear el directorio incluso para juegos sin expansión.
+        expansiones = [n for n, _ in obb or () if n.lower().endswith(".obb")]
+        if not expansiones:
+            obb = None
+        elif not any("/" not in n and not n.lower().startswith("patch.") for n in expansiones):
+            raise Error(tr('La carpeta OBB no contiene un archivo principal. Instalación detenida.'))
         datos = self.directorio("/sdcard/Android/data/" + pkg, True)
         return Plan(self.serial, pkg, self.version(pkg)[0], tuple(rutas), obb, bool(datos))

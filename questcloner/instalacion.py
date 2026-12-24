@@ -7,7 +7,7 @@ from pathlib import Path
 from .adb import Plan, validar
 from .procesos import Error, ADB, JAVA, SIGNER
 from .extraccion import extraer, originales, hash_local, verificar, MARCA
-from .reconstruccion import reconstruir, copiar_obb, dpapi
+from .reconstruccion import reconstruir, copiar_obb, dpapi, procesar_apk
 from .partidas import archivos_locales, respaldar, comprobar_origen, pendientes, transferir, carpeta_files
 
 
@@ -69,7 +69,8 @@ def construir(v, p, nuevo, d, fase, copiar_partidas=False, conservar=False,previ
     partidas=respaldar(v,p,d,fase,previstos) if copiar_partidas else []
     extraer(v, p, d, fase)
     firmados = reconstruir(v.r, p, nuevo, d, fase)
-    fase(tr('Preparando archivos de expansión'), 77)
+    if p.obb:
+        fase(tr('Preparando archivos de expansión'), 77)
     obb = copiar_obb(v.r, p, nuevo, d)
     res = Resultado(p, nuevo, d, firmados, obb, {},partidas,conservar)
     fase(tr('Registrando la integridad de las copias'), 80)
@@ -146,7 +147,7 @@ def ruta_instalada(v, pkg):
 
 
 def certificado(r, path):
-    out = r.ejecutar([JAVA,"-jar",SIGNER,"verify","--print-certs",path])[1]
+    out = procesar_apk(r, [JAVA,"-jar",SIGNER,"verify","--print-certs",path])[1]
     firma = re.search(r"certificate SHA-256 digest: ([0-9a-fA-F]+)",out)
     if not firma:
         raise Error(tr('No se pudo identificar la firma de ') + path.name)
@@ -247,7 +248,7 @@ def deshacer(v, res, fase):
         ejecutar_cambio(v,*comando_install(originales(p,res.carpeta)))
         if not ruta_instalada(v,p.pkg):
             raise Error(tr('El visor no confirma la reinstalación del original.'))
-        if p.obb is not None:
+        if p.obb:
             fase(tr('Restaurando los OBB originales'), 90)
             enviar(v,p.pkg,res.originales_obb(),res.carpeta/p.pkg)
         if res.partidas:

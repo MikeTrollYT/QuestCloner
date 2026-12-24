@@ -102,14 +102,11 @@ def extraer(v, plan, d, fase):
         v.adb("pull", remoto, local, segundos=900)
         fase(tr('Verificando {}').format(f'{local.name}'), 5 + 25*(i+0.5)/len(plan.apks))
         verificar(v, remoto, local)
-    if plan.obb is not None:
+    if plan.obb:
         fase(tr('Descargando OBB'), 30)
         remote = "/sdcard/Android/obb/" + plan.pkg
         dest = d / plan.pkg
-        if plan.obb:
-            v.adb("pull", remote, dest, segundos=900)
-        else:
-            dest.mkdir()
+        v.adb("pull", remote, dest, segundos=900)
         if not dest.is_dir() or not normal(dest) or {f.relative_to(dest).as_posix() for f in dest.rglob("*") if f.is_file()} != {n for n, _ in plan.obb}:
             raise Error(tr('El listado OBB descargado no coincide con el plan.'))
         for n, tam in plan.obb:

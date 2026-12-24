@@ -34,6 +34,27 @@ package:/data/a.apk=com.facebook.demo""")), [("org.demo", "/data/a==/base.apk")]
                     for call in r.ejecutar.call_args_list:
                         self.assertEqual(call.args[0][:3], [ADB, "-s", "QA"])
 
+    def test_sin_expansiones(self):
+        for listado in ("total 0", "", "-rw-rw---- 1 u g 4 2026-01-01 03:00 info.txt"):
+            with self.subTest(listado=listado):
+                r = Mock()
+                r.ejecutar.side_effect = [(0,"package:/data/base.apk",""),(0,listado,""),
+                                          (0,"total 0",""),(0,"versionCode=77","")]
+                plan = Visor(r,"QA").detectar("org.demo")
+                self.assertIsNone(plan.obb)
+                self.assertEqual(plan.casos,"SOLO_APK")
+
+    def test_expansiones(self):
+        v = Visor(Mock(),"QA")
+        v.shell = Mock(return_value=(0,"package:/data/base.apk",""))
+        v.version = Mock(return_value=("77","1"))
+        archivos = (("main.77.org.demo.OBB",123),("update/data",45))
+        v.directorio = Mock(side_effect=[archivos,False])
+        self.assertEqual(v.detectar("org.demo").obb,archivos)
+        v.directorio = Mock(side_effect=[(("patch.77.org.demo.obb",6),)])
+        with self.assertRaises(Error):
+            v.detectar("org.demo")
+
     def test_acceso(self):
         r = Mock()
         r.ejecutar.return_value = 1, "", "Permission denied"
