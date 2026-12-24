@@ -16,7 +16,7 @@ from settings import Ajustes,componer
 from saves import carpeta_files
 from adb import Visor, dispositivos, validar
 from extraction import preparar, limpiar, carpeta_base
-from installation import clones,construir, simular, instalar, deshacer, recuperar
+from installation import uninstall_app, clones,construir, simular, instalar, deshacer, recuperar
 from processes import Error, Cancelado, Ejecutor
 
 
@@ -100,6 +100,7 @@ class Ventana(Panel):
         self.abrir.clicked.connect(lambda:self.abrir_carpeta(self.carpeta))
         self.undo.clicked.connect(self.restaurar)
         self.clean.clicked.connect(self.borrar)
+        self.uninstall.clicked.connect(self.confirm_uninstall)
 
     def guardar_modo(self,*_):self.guardar()
 
@@ -270,6 +271,11 @@ class Ventana(Panel):
         self.clean.setVisible(bool(self.carpeta and self.carpeta.is_relative_to(self.raiz)))
         self.clean.setEnabled(libre)
         self.cerrar_plan.setVisible(bool(self.actual))
+        selected = self.actual in self.lista.datos.apps and bool(self.vis)
+        self.uninstall.setVisible(selected)
+        self.uninstall.setEnabled(selected and libre and not self.sim.isChecked())
+        self.uninstall.setToolTip(tr('Desactiva la simulación para desinstalar.') if self.sim.isChecked()
+                                  else tr('Desinstalar del visor'))
         self.sort.setEnabled(bool(self.vis))
         self.buscar.setEnabled(libre and bool(self.lista.datos.apps))
 
@@ -525,7 +531,7 @@ class Ventana(Panel):
         if not a:return
         self.foto.setPixmap(miniatura(a,58))
         for w,txt in ((self.nombre,a.nombre),(self.id_actual,a.pkg),(self.info_app,f"v{a.version or '…'}   ·   {peso(a.tam)}")):
-            w.setText(recortar(txt,w.font(),self.rail.width()-136))
+            w.setText(recortar(txt,w.font(),self.rail.width()-182))
             w.setToolTip(txt)
 
     def analizar(self,pkg):
@@ -631,6 +637,30 @@ class Ventana(Panel):
         self.mostrar_salida(tr('Instalado · {}\n{}Salida en {}\nAbre el juego desde Fuentes desconocidas. Pulsa F5 para actualizar.').format(f'{res.nuevo}', f'{datos}', f'{res.carpeta}'))
         QMessageBox.information(self,tr('Instalación completada'),
             tr('Se ha instalado {}.\nÁbrelo desde Fuentes desconocidas.').format(res.nuevo))
+
+    def confirm_uninstall(self):
+        pkg, visor = self.actual, self.vis
+        app = self.lista.datos.apps.get(pkg)
+        if not app or not visor or self.activo or self.sim.isChecked():
+            return
+        path = dict(self.filas).get(pkg)
+        message = tr('¿Desinstalar {} del perfil activo de {}?\n{}\n\nSe eliminarán sus datos locales y puedes perder partidas.').format(app.nombre or pkg, visor.serial, pkg)
+        if not self.preguntar(tr('Desinstalar del visor'), message):
+            return
+        if self.vis is not visor or self.actual != pkg or self.sim.isChecked():
+            return
+        self.lanzar("uninstall", lambda: uninstall_app(visor, pkg, path, self.fase_worker),
+                    lambda _: self.uninstalled(pkg))
+
+    def uninstalled(self, pkg):
+        self.deseleccionar()
+        self.filas = [(name, path) for name, path in self.filas if name != pkg]
+        apps = self.lista.datos.apps
+        self.lista.datos.cargar([app for name, app in apps.items() if name != pkg])
+        self.filtrar()
+        if not self.lista.datos.apps:
+            self.vacio(tr('Biblioteca vacía'), tr('No se encontraron paquetes de terceros compatibles.'))
+        self.progreso(tr('Aplicación desinstalada · {}').format(pkg), 100)
 
     def restaurar(self):
         res=self.copia

@@ -6,6 +6,15 @@ def tr(text):
 
 
 EN = {
+    "Desinstalar del visor": "Uninstall from headset",
+    "Desactiva la simulación para desinstalar.": "Turn off simulation to uninstall.",
+    "Comprobando la aplicación seleccionada…": "Checking selected app…",
+    "No se pudo identificar el perfil activo del visor.": "Could not identify the active headset profile.",
+    "La aplicación ha cambiado o no está en el perfil activo. Pulsa F5 y vuelve a seleccionarla.": "The app changed or is missing from the active profile. Press F5 and select it again.",
+    "Desinstalando {}…": "Uninstalling {}…",
+    "No se pudo confirmar la desinstalación de {}. Pulsa F5 para comprobarlo.": "Could not verify removal of {}. Press F5 to check.",
+    "¿Desinstalar {} del perfil activo de {}?\n{}\n\nSe eliminarán sus datos locales y puedes perder partidas.": "Uninstall {} from the active profile on {}?\n{}\n\nLocal app data will be removed. You may lose saves.",
+    "Aplicación desinstalada · {}": "App uninstalled · {}",
     "Elige otro ID en minúsculas, con al menos dos segmentos que empiecen por letra. Ejemplo: com.juego.clone": "Use a different lowercase ID with two or more segments starting with letters. Example: com.game.clone",
     "Nombre de archivo incompatible con Windows: {}": "Unsupported Windows filename: {}",
     "Selecciona el número de serie del visor.": "Select a headset serial number.",

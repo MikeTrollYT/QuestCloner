@@ -4,7 +4,7 @@ import re
 import subprocess as sp
 from dataclasses import dataclass, asdict, field
 from pathlib import Path
-from adb import Plan, validar
+from adb import Plan, validar, paquetes, ID, EXCLUIDOS
 from processes import Error, ADB, JAVA, SIGNER
 from extraction import extraer, originales, hash_local, verificar, MARCA
 from rebuild import reconstruir, copiar_obb, dpapi, procesar_apk
@@ -134,6 +134,28 @@ def ejecutar_cambio(v, *args):
     _, out, err = v.adb(*args, segundos=900 if args[0].startswith("install") else 30)
     if not re.search(r"(?m)^\s*Success\s*$",out+"\n"+err) or "Failure" in out+err:
         raise Error(tr('ADB no confirmó {}: {} {}').format(f'{args[0]}', f'{out}', f'{err}'))
+
+
+def uninstall_app(v, pkg, expected_path, progress):
+    if not re.fullmatch(ID, pkg) or pkg.startswith(EXCLUIDOS):
+        raise Error(tr('Paquete no admitido.'))
+    progress(tr('Comprobando la aplicación seleccionada…'), 10)
+    user = v.shell("am", "get-current-user")[1]
+    if not re.fullmatch(r"[0-9]+", user):
+        raise Error(tr('No se pudo identificar el perfil activo del visor.'))
+
+    def installed():
+        output = v.shell("pm", "list", "packages", "-3", "-f", "--user", user)[1]
+        return dict(paquetes(output)).get(pkg)
+
+    path = installed()
+    if not path or (expected_path and path != expected_path):
+        raise Error(tr('La aplicación ha cambiado o no está en el perfil activo. Pulsa F5 y vuelve a seleccionarla.'))
+    progress(tr('Desinstalando {}…').format(pkg), 45)
+    _, out, err = v.shell("pm", "uninstall", "--user", user, pkg, segundos=120)
+    if "Success" not in out.splitlines() or "Failure" in out + err or installed():
+        raise Error(tr('No se pudo confirmar la desinstalación de {}. Pulsa F5 para comprobarlo.').format(pkg))
+    registrar(v.r, v.serial, pkg, False)
 
 
 def ruta_instalada(v, pkg):

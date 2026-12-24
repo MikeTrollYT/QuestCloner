@@ -202,6 +202,10 @@ class Panel(QWidget):
         for w in (self.nombre,self.id_actual,self.info_app):
             detalles.addWidget(w)
         app.addLayout(detalles,1)
+        self.uninstall=boton("","bin","plano",tr('Desinstalar del visor'),34)
+        self.uninstall.setIcon(QIcon(vector("bin","#ff828e",19)))
+        self.uninstall.setStyleSheet("QPushButton{background:#35232f;border:1px solid #633746;border-radius:9px;} QPushButton:hover{background:#602e40;} QPushButton:disabled{background:transparent;border-color:transparent;}")
+        app.addWidget(self.uninstall)
         cont.addLayout(app)
         self.casos=label("",11,ACC,True,True)
         cont.addWidget(self.casos)

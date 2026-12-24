@@ -35,6 +35,7 @@ You need a Windows x64 PC, a USB data cable, a headset with USB debugging enable
 | | What you can do |
 | --- | --- |
 | **Library** | Search names and IDs, sort by size and switch between grid and list. Cached icons and a double-square badge help identify known clones. |
+| **Uninstall** | Select an app and use the red trash icon to remove it from the active headset profile. Local app data may be lost. PC backups stay intact. |
 | **Custom IDs** | Insert text anywhere in the package name or edit the ID for a single clone. |
 | **Installation** | Prepare single and split APKs, check downloaded files and transfer expansion files when present. |
 | **Simulation** | Rehearse preparation locally without installing or uploading files to the headset. |
