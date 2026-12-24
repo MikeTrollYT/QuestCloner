@@ -1,0 +1,143 @@
+from .idioma import tr
+"""Regla de nombre persistente y vista previa del ID de destino."""
+import re
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QDialog,QLineEdit,QComboBox,QSizePolicy
+from .estilo import Interruptor,ACC,SUB,FG,MUTE,GUI,PTR,boton,marco,label,caja,simbolo,marca,borde
+from .adb import validar
+from .procesos import Error
+
+
+def componer(pkg,texto,posicion):
+    if not isinstance(texto,str) or not re.fullmatch(r"[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*",texto):
+        raise Error(tr('Usa letras minúsculas, números o guiones bajos. Cada segmento debe empezar por una letra.'))
+    if type(posicion) is not int or posicion < -1 or posicion>100:
+        raise Error(tr('Posición no válida.'))
+    partes=pkg.lower().split(".")
+    i=len(partes) if posicion==-1 else min(posicion,len(partes))
+    partes.insert(i,texto)
+    return validar(".".join(partes),pkg)
+
+
+class Ajustes(QDialog):
+    def __init__(self,parent,pkg,texto,posicion,puede_actualizar):
+        super().__init__(parent)
+        self.setWindowTitle(tr('Ajustes de QuestCloner'))
+        self.setFixedWidth(488)
+        self.setStyleSheet("QDialog {background:#151722;} QComboBox#posicion {padding-right:30px;}")
+        self.pkg=pkg or "com.estudio.juego"
+        base=caja(self,True,m=(25,18,25,24),gap=12)
+        top=caja(gap=8)
+        logo=label()
+        logo.setPixmap(marca(48))
+        top.addWidget(logo)
+        top.addWidget(label(tr('Ajustes'),22,FG,True))
+        top.addStretch()
+        base.addLayout(top)
+        base.addWidget(borde())
+        opciones=caja(gap=10)
+        opciones.addWidget(label(tr('Idioma'),14,FG,True))
+        self.language=QComboBox()
+        self.language.addItems(["English","Español"])
+        self.language.setCurrentIndex(int(parent.idioma=="es") if parent else 0)
+        self.language.setFixedSize(119,36)
+        self.language.setStyleSheet("QComboBox::drop-down {width:20px;}")
+        opciones.addWidget(self.language)
+        opciones.addStretch()
+        opciones.addWidget(label(tr('Simulación'),14,FG,True))
+        self.modo=Interruptor()
+        self.modo.setChecked(parent.sim.isChecked() if parent else False)
+        opciones.addWidget(self.modo)
+        base.addLayout(opciones)
+        base.addWidget(label(tr('Al activar la simulación puedes probar el proceso sin cambiar el visor.'),12,SUB,wrap=True))
+        base.addWidget(borde())
+        base.addWidget(label(tr('Nombre del paquete'),16,FG,True))
+        base.addWidget(label(tr('Elige qué añadir al ID original y en qué posición. Podrás editar el resultado en el plan de cada app.'),13,SUB,wrap=True))
+        form=caja(gap=12)
+        izq=caja(vertical=True,gap=5)
+        izq.addWidget(label(tr('Texto personalizado'),12,SUB,True))
+        self.texto=QLineEdit(texto)
+        self.texto.setAccessibleName(tr('Texto personalizado'))
+        self.texto.setPlaceholderText(tr('Ej. personal'))
+        self.texto.setFixedHeight(39)
+        self.texto.setMaxLength(190)
+        izq.addWidget(self.texto)
+        form.addLayout(izq,4)
+        derecha=caja(vertical=True,gap=5)
+        derecha.addWidget(label(tr('Posición'),12,SUB,True))
+        self.pos=QComboBox()
+        self.pos.setObjectName("posicion")
+        self.pos.setAccessibleName(tr('Posición en el ID del paquete'))
+        self.pos.setFixedHeight(39)
+        self.pos.setSizePolicy(QSizePolicy.Policy.Ignored,QSizePolicy.Policy.Fixed)
+        self.pos.setCursor(PTR)
+        self.pos.addItem(tr('Al final'),-1)
+        self.pos.addItem(tr('Al principio'),0)
+        partes=self.pkg.lower().split(".")
+        for i in range(1,max(len(partes),posicion+1,4)):
+            nombre=partes[i-1] if i<=len(partes) else ""
+            if len(nombre)>10:nombre=nombre[:9]+"…"
+            self.pos.addItem(tr('Después de «{}»').format(f'{nombre}') if nombre else tr('Tras el segmento {}').format(f'{i}'),i)
+        self.pos.setCurrentIndex(self.pos.findData(posicion))
+        flecha=simbolo("down",SUB,16)
+        flecha.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        cont=caja(self.pos,m=(0,0,10,0))
+        cont.addStretch()
+        cont.addWidget(flecha)
+        derecha.addWidget(self.pos)
+        form.addLayout(derecha,5)
+        base.addLayout(form)
+        muestra=marco("borde")
+        preview=caja(muestra,True,m=13,gap=4)
+        preview.addWidget(label(tr('Vista previa'),12,ACC,True))
+        self.ejemplo=label("",15,FG,True,True)
+        self.ejemplo.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self.ejemplo.setFixedWidth(406)
+        preview.addWidget(self.ejemplo)
+        base.addWidget(muestra)
+        base.addWidget(borde())
+        fila=caja(gap=12)
+        col=caja(vertical=True,gap=3)
+        col.addWidget(label(tr('Caché de iconos'),15,FG,True))
+        col.addWidget(label(tr('Las fichas conocidas se leen desde AppData. Actualízalas si cambia una imagen.'),12,SUB,wrap=True))
+        fila.addLayout(col,1)
+        self.recargar=boton(tr('  Actualizar'),"refresh",tip=tr('Volver a leer los iconos del visor conectado'))
+        self.recargar.setEnabled(puede_actualizar)
+        self.recargar.setAutoDefault(False)
+        fila.addWidget(self.recargar)
+        base.addLayout(fila)
+        base.addSpacing(6)
+        pie=caja(gap=8)
+        restablecer=boton(tr('Restablecer'),nombre="plano")
+        restablecer.setAutoDefault(False)
+        restablecer.clicked.connect(self.restablecer)
+        pie.addWidget(restablecer)
+        pie.addStretch()
+        cancelar=boton(tr('Cancelar'))
+        cancelar.clicked.connect(self.reject)
+        pie.addWidget(cancelar)
+        self.aceptar=boton(tr('Guardar ajustes'),nombre="principal")
+        self.aceptar.setDefault(True)
+        self.aceptar.clicked.connect(self.accept)
+        pie.addWidget(self.aceptar)
+        base.addLayout(pie)
+        self.texto.textChanged.connect(self.revisar)
+        self.pos.currentIndexChanged.connect(self.revisar)
+        self.revisar()
+
+    def restablecer(self):
+        self.texto.setText("clone")
+        self.pos.setCurrentIndex(0)
+
+    def revisar(self,*_):
+        try:
+            nuevo=componer(self.pkg,self.texto.text(),self.pos.currentData())
+            self.ejemplo.setText(nuevo)
+            self.ejemplo.setToolTip(nuevo)
+            self.ejemplo.setStyleSheet("color:#f4f4fa;")
+            self.aceptar.setEnabled(True)
+        except Error as exc:
+            self.ejemplo.setText(str(exc))
+            self.ejemplo.setToolTip("")
+            self.ejemplo.setStyleSheet("color:#ffc585;")
+            self.aceptar.setEnabled(False)
